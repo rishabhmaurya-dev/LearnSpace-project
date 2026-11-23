@@ -19,6 +19,7 @@ import {
 } from "../../../features/courses/courseSlice";
 
 import styles from "./course.module.css";
+import { DetailsPageSkeleton } from "../../../components/AppSkeletons";
 
 const CourseDetails = () => {
   const dispatch = useDispatch();
@@ -96,7 +97,7 @@ const CourseDetails = () => {
   };
 
   if (detailsLoading) {
-    return <div className={styles.stateBox}>Loading course details...</div>;
+    return <DetailsPageSkeleton />;
   }
 
   if (!course) {

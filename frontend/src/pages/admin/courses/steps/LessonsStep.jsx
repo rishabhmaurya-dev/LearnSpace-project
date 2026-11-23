@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { toast } from "react-toastify"; // 1. Toast Import Karein
 
 import styles from "./steps.module.css";
+import Loader from "../../../../components/ui/Loader";
 
 const MCQ_CSV_TEMPLATE = `question,optionA,optionB,optionC,optionD,correctOptionIndex
 "What is React?","Library","Database","OS","Language",0
@@ -270,7 +271,7 @@ const LessonsStep = ({
         </div>
 
         {loading ? (
-          <div className={styles.stateBox}>Loading lessons...</div>
+          <Loader compact message="Loading lessons..." />
         ) : lessons.length === 0 ? (
           <div className={styles.stateBox}>
             No lessons yet. Upload Markdown files above to get started.

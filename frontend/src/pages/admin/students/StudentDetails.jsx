@@ -22,6 +22,7 @@ import {
 
 import styles from "./StudentDetails.module.css";
 import { GradualSpacing } from "../../../animation/Text";
+import { DetailsPageSkeleton } from "../../../components/AppSkeletons";
 
 const StudentDetails = () => {
   const dispatch = useDispatch();
@@ -153,14 +154,7 @@ const StudentDetails = () => {
 
   /* loading & error states */
   if (detailsLoading && !selectedStudent) {
-    return (
-      <div className={styles.statePage}>
-        <div className={styles.loader}>
-          <div className={styles.loaderRing}></div>
-          <span>Loading student profile...</span>
-        </div>
-      </div>
-    );
+    return <DetailsPageSkeleton />;
   }
 
   if (error && !selectedStudent) {

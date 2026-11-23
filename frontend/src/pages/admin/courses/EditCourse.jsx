@@ -11,6 +11,7 @@ import { clearCourseError } from "../../../features/courses/courseSlice";
 import CourseWizard from "./CourseWizard";
 
 import styles from "./EditCourse.module.css";
+import { FormSkeleton } from "../../../components/AppSkeletons";
 
 const EditCourse = () => {
   const dispatch = useDispatch();
@@ -34,11 +35,7 @@ const EditCourse = () => {
   }, [dispatch]);
 
   if (detailsLoading) {
-    return (
-      <div className={styles.container}>
-        <div className={styles.stateBox}>Loading course...</div>
-      </div>
-    );
+    return <FormSkeleton fields={5} />;
   }
 
   if (!selectedCourse) {

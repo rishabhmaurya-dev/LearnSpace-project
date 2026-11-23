@@ -20,6 +20,7 @@ import {
 
 import StudentActivityChart from "../../layouts/StudentLayout/StudentActivityChart";
 
+import { DashboardSkeleton } from "../../components/AppSkeletons";
 import { fetchStudentDashboard } from "../../features/student/studentProfileThunks";
 import styles from "./student.module.css";
 
@@ -35,14 +36,7 @@ const StudentDashboard = () => {
   }, [dispatch]);
 
   if (loading && !dashboard) {
-    return (
-      <div className={styles.container}>
-        <div className={styles.stateBox}>
-          <div className={styles.loader} />
-          <p>Loading your dashboard...</p>
-        </div>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   if (error && !dashboard) {

@@ -8,7 +8,7 @@ const RootRedirect = () => {
   );
 
   if (rehydrating) {
-    return <div className="page-loader">Checking authentication...</div>;
+    return <Loader fullScreen message="Checking authentication..." />;
   }
 
   if (!isAuthenticated || !user) {

@@ -11,6 +11,7 @@ import {
   clearStudentProfileSuccess,
 } from "../../features/student/studentProfileSlice";
 
+import { ProfileSkeleton } from "../../components/AppSkeletons";
 import styles from "./MyProfile.module.css";
 
 const EMPTY_FORM = {
@@ -112,12 +113,7 @@ const MyProfile = () => {
   };
 
   if (loading && !profile) {
-    return (
-      <div className={styles.profileState}>
-        <div className={styles.loadingSpinner} />
-        <span>Loading your profile...</span>
-      </div>
-    );
+    return <ProfileSkeleton />;
   }
 
   const skills = profile?.verifiedSkills || [];

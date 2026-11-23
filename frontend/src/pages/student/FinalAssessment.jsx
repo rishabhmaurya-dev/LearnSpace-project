@@ -18,6 +18,7 @@ import {
 } from "../../features/student/studentCourseSlice";
 
 import styles from "./FinalAssessment.module.css";
+import { AssessmentSkeleton } from "../../components/AppSkeletons";
 
 const FinalAssessment = () => {
   const dispatch = useDispatch();
@@ -158,12 +159,7 @@ const FinalAssessment = () => {
 
   // loading & not found states
   if (learningLoading && !learningData) {
-    return (
-      <div className={styles.pageState}>
-        <div className={styles.loader} />
-        <p>Loading final assessment...</p>
-      </div>
-    );
+    return <AssessmentSkeleton />;
   }
 
   if (!learningData) {

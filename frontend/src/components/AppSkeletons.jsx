@@ -349,3 +349,227 @@ export const CourseCardSkeleton = ({ count = 6 }) => {
     </>
   );
 };
+
+export const DashboardSkeleton = ({ stats = 4 }) => (
+  <div className="w-full flex flex-col gap-6 animate-pulse">
+    <div className="flex flex-col gap-2">
+      <div
+        className="h-7 w-56 max-w-full rounded-lg"
+        style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+      />
+      <div
+        className="h-4 w-80 max-w-full rounded"
+        style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+      />
+    </div>
+
+    <StatsSkeleton count={stats} />
+
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <div
+        className="lg:col-span-2 h-80 rounded-xl border"
+        style={{
+          borderColor: "var(--border)",
+          backgroundColor: "var(--bg-surface-sunken)",
+        }}
+      />
+      <div
+        className="h-80 rounded-xl border p-4 flex flex-col gap-3"
+        style={{
+          backgroundColor: "var(--bg-card)",
+          borderColor: "var(--border)",
+        }}
+      >
+        {[...Array(5)].map((_, i) => (
+          <div key={i} className="flex items-center gap-3">
+            <div
+              className="w-9 h-9 rounded-full flex-shrink-0"
+              style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+            />
+            <div className="flex-1 flex flex-col gap-1.5">
+              <div
+                className="h-3 w-2/3 rounded"
+                style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+              />
+              <div
+                className="h-2.5 w-1/3 rounded"
+                style={{ backgroundColor: "var(--border)" }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+);
+
+export const ProfileSkeleton = () => (
+  <div className="w-full flex flex-col gap-6 animate-pulse">
+    <div
+      className="rounded-2xl border p-6 flex flex-col sm:flex-row items-center gap-5"
+      style={{
+        backgroundColor: "var(--bg-card)",
+        borderColor: "var(--border)",
+      }}
+    >
+      <div
+        className="w-24 h-24 rounded-full flex-shrink-0"
+        style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+      />
+      <div className="flex-1 w-full flex flex-col gap-3">
+        <div
+          className="h-6 w-48 max-w-full rounded"
+          style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+        />
+        <div
+          className="h-4 w-64 max-w-full rounded"
+          style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+        />
+        <div className="flex flex-wrap gap-2">
+          {[...Array(3)].map((_, i) => (
+            <div
+              key={i}
+              className="h-7 w-20 rounded-full"
+              style={{ backgroundColor: "var(--primary-soft)" }}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {[...Array(4)].map((_, i) => (
+        <div
+          key={i}
+          className="rounded-xl border p-5 flex flex-col gap-3"
+          style={{
+            backgroundColor: "var(--bg-card)",
+            borderColor: "var(--border)",
+          }}
+        >
+          <div
+            className="h-4 w-24 rounded"
+            style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+          />
+          <div
+            className="h-10 w-full rounded-lg"
+            style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+          />
+          <div
+            className="h-10 w-full rounded-lg"
+            style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+          />
+        </div>
+      ))}
+    </div>
+  </div>
+);
+
+export const DetailsPageSkeleton = () => (
+  <div className="w-full flex flex-col gap-6 animate-pulse">
+    <div
+      className="rounded-2xl border p-6 flex items-center gap-4"
+      style={{
+        backgroundColor: "var(--bg-card)",
+        borderColor: "var(--border)",
+      }}
+    >
+      <div
+        className="w-16 h-16 rounded-xl flex-shrink-0"
+        style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+      />
+      <div className="flex-1 flex flex-col gap-2">
+        <div
+          className="h-6 w-52 max-w-full rounded"
+          style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+        />
+        <div
+          className="h-4 w-72 max-w-full rounded"
+          style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+        />
+      </div>
+      <div
+        className="h-10 w-28 rounded-lg flex-shrink-0"
+        style={{ backgroundColor: "var(--primary-soft)" }}
+      />
+    </div>
+
+    <StatsSkeleton count={3} />
+
+    <TableSkeleton rows={6} cols={4} />
+  </div>
+);
+
+export const AssessmentSkeleton = () => (
+  <div className="w-full max-w-4xl mx-auto flex flex-col gap-6 animate-pulse">
+    <div
+      className="rounded-2xl border p-6 flex flex-col gap-3"
+      style={{
+        backgroundColor: "var(--bg-card)",
+        borderColor: "var(--border)",
+      }}
+    >
+      <div
+        className="h-6 w-56 max-w-full rounded"
+        style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+      />
+      <div
+        className="h-4 w-full rounded"
+        style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+      />
+      <div
+        className="h-4 w-2/3 rounded"
+        style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+      />
+    </div>
+
+    <div
+      className="rounded-2xl border p-6 flex flex-col gap-4"
+      style={{
+        backgroundColor: "var(--bg-card)",
+        borderColor: "var(--border)",
+      }}
+    >
+      <div
+        className="h-5 w-1/2 rounded"
+        style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+      />
+      {[...Array(4)].map((_, i) => (
+        <div
+          key={i}
+          className="h-12 w-full rounded-xl"
+          style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+        />
+      ))}
+      <div
+        className="h-11 w-40 rounded-xl"
+        style={{ backgroundColor: "var(--primary-soft)" }}
+      />
+    </div>
+  </div>
+);
+
+export const FormSkeleton = ({ fields = 4 }) => (
+  <div className="w-full flex flex-col gap-5 animate-pulse">
+    <div
+      className="h-7 w-52 max-w-full rounded"
+      style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+    />
+    {[...Array(fields)].map((_, i) => (
+      <div key={i} className="flex flex-col gap-2">
+        <div
+          className="h-3.5 w-32 rounded"
+          style={{ backgroundColor: "var(--border)" }}
+        />
+        <div
+          className="h-11 w-full rounded-lg"
+          style={{ backgroundColor: "var(--bg-surface-sunken)" }}
+        />
+      </div>
+    ))}
+    <div
+      className="h-11 w-44 rounded-lg"
+      style={{ backgroundColor: "var(--primary-soft)" }}
+    />
+  </div>
+);

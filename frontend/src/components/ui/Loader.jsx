@@ -1,31 +1,28 @@
 import styles from "./Loader.module.css";
 
-const Loader = () => {
+export default function Loader({
+  fullScreen = true,
+  message = "",
+  compact = false,
+}) {
+  const containerClass = fullScreen
+    ? styles.fullScreen
+    : compact
+      ? styles.compact
+      : styles.container;
+
   return (
-    <div className={styles.wrapper} role="status" aria-live="polite">
-      <span className="sr-only">Loading…</span>
-      <div className={styles.loaderWrapper}>
-        <span className={styles.loaderLetter}>L</span>
-        <span className={styles.loaderLetter}>o</span>
-        <span className={styles.loaderLetter}>a</span>
-        <span className={styles.loaderLetter}>d</span>
-        <span className={styles.loaderLetter}>i</span>
-        <span className={styles.loaderLetter}>n</span>
-        <span className={styles.loaderLetter}>g </span>
-        <span className={styles.loaderLetter}>&nbsp;c</span>
-        <span className={styles.loaderLetter}>o</span>
-        <span className={styles.loaderLetter}>u</span>
-        <span className={styles.loaderLetter}>r</span>
-        <span className={styles.loaderLetter}>s</span>
-        <span className={styles.loaderLetter}>e</span>
-        <span className={styles.loaderLetter}>s</span>
-        <span className={styles.loaderLetter}>.</span>
-        <span className={styles.loaderLetter}>.</span>
-        <span className={styles.loaderLetter}>.</span>
-        <div className={styles.loader} />
+    <div
+      className={containerClass}
+      role="status"
+      aria-live="polite"
+      aria-label="Loading"
+    >
+      <div className={styles.spinnerWrapper}>
+        <div className={styles.spinnerOuter} />
+        <div className={styles.spinnerInner} />
       </div>
+      {message && <p className={styles.text}>{message}</p>}
     </div>
   );
-};
-
-export default Loader;
+}

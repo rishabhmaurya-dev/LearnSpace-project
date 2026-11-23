@@ -14,7 +14,6 @@ import {
   Flag,
   GraduationCap,
   Layers,
-  LoaderCircle,
   Plus,
   RefreshCw,
   Rocket,
@@ -34,6 +33,7 @@ import {
 
 import StatisticsChart from "../../../layouts/AdminLayout/Chart";
 import CategoryDonut from "./CategoryDonut";
+import { DashboardSkeleton } from "../../../components/AppSkeletons";
 import styles from "./AdminDashboard.module.css";
 
 /* helpers */
@@ -169,14 +169,7 @@ const AdminDashboard = () => {
   }, [rehydrating, isAuthenticated, fetchAll]);
 
   if (loading && !statistics) {
-    return (
-      <div className={styles.container}>
-        <div className={styles.stateBox}>
-          <LoaderCircle size={26} strokeWidth={2} className={styles.spin} />
-          <p>Loading dashboard...</p>
-        </div>
-      </div>
-    );
+    return <DashboardSkeleton />;
   }
 
   if (error && !statistics) {

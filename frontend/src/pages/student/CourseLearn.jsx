@@ -6,6 +6,7 @@ import { Link, useParams } from "react-router-dom";
 
 import { fetchCourseLearningData } from "../../features/student/studentCourseThunks";
 
+import { LearnPageSkeleton } from "../../components/AppSkeletons";
 import styles from "./Courselearn.module.css";
 
 const CourseLearn = () => {
@@ -40,13 +41,7 @@ const CourseLearn = () => {
   }, [learningData]);
 
   if (learningLoading && !learningData) {
-    return (
-      <div className={styles.courseState}>
-        <div className={styles.loader} />
-
-        <p>Loading course...</p>
-      </div>
-    );
+    return <LearnPageSkeleton />;
   }
 
   if (error && !learningData) {

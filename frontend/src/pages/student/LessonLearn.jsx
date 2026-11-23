@@ -30,6 +30,7 @@ import {
 } from "../../features/student/studentCourseSlice";
 
 import styles from "./LessonLearn.module.css";
+import { LearnPageSkeleton } from "../../components/AppSkeletons";
 
 const normalizeCodeExample = (content) => {
   if (!content) return "";
@@ -229,7 +230,7 @@ const LessonLearn = () => {
   }, [error, dispatch]);
 
   if (learningLoading && !learningData) {
-    return <div className={styles.loading}>Loading lesson...</div>;
+    return <LearnPageSkeleton />;
   }
 
   if (!learningData) {

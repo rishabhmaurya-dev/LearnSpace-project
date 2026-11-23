@@ -92,7 +92,6 @@ const CourseList = () => {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
-  const [showLoader, setShowLoader] = useState(true);
   const [page, setPage] = useState(1);
   const [limit] = useState(9);
   const [debouncedSearch, setDebouncedSearch] = useState("");
@@ -106,7 +105,6 @@ const CourseList = () => {
   }, [search]);
 
   useEffect(() => {
-    const loaderTimer = setTimeout(() => setShowLoader(false), 600);
     dispatch(
       fetchAdminCourses({
         search: debouncedSearch,
@@ -116,7 +114,6 @@ const CourseList = () => {
         limit,
       }),
     );
-    return () => clearTimeout(loaderTimer);
   }, [dispatch, debouncedSearch, category, status, page, limit]);
 
   useEffect(() => {
@@ -349,7 +346,7 @@ const CourseList = () => {
       </section>
 
       <main className={styles.courseList}>
-        {loading || showLoader ? (
+        {loading ? (
           <>
             <CourseCardSkeleton />
             <CourseCardSkeleton />
@@ -548,7 +545,7 @@ const CourseList = () => {
         )}
       </main>
 
-      {!loading && !showLoader && courses.length > 0 && totalPages > 1 && (
+      {!loading && courses.length > 0 && totalPages > 1 && (
         <nav className={styles.paginationNav} aria-label="Pagination">
           <button
             type="button"
