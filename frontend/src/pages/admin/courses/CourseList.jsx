@@ -37,6 +37,8 @@ import {
   clearCourseSuccess,
 } from "../../../features/courses/courseSlice";
 
+import { fetchCourseOverview } from "../../../features/admin/dashboard/adminDashboardThunks";
+
 import styles from "./CourseList.module.css";
 
 const formatDate = (dateString) => {
@@ -89,6 +91,10 @@ const CourseList = () => {
     message,
   } = useSelector((state) => state.adminCourse);
 
+  const { courses: allCourses = [] } = useSelector(
+    (state) => state.adminDashboard,
+  );
+
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [status, setStatus] = useState("");
@@ -115,6 +121,10 @@ const CourseList = () => {
       }),
     );
   }, [dispatch, debouncedSearch, category, status, page, limit]);
+
+  useEffect(() => {
+    dispatch(fetchCourseOverview());
+  }, [dispatch]);
 
   useEffect(() => {
     if (!success) return;
@@ -162,6 +172,8 @@ const CourseList = () => {
         limit,
       }),
     );
+
+    dispatch(fetchCourseOverview());
   };
 
   const handleTogglePublish = (course) => {
@@ -191,7 +203,7 @@ const CourseList = () => {
   const publishedCourses = courses.filter((c) => c.isPublished).length;
   const draftCourses = courses.filter((c) => !c.isPublished).length;
   const categories = [
-    ...new Set(courses.map((course) => course.category).filter(Boolean)),
+    ...new Set(allCourses.map((course) => course.category).filter(Boolean)),
   ];
   const hasFilters = Boolean(search || category || status);
 

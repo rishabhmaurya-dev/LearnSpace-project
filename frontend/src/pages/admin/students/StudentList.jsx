@@ -28,16 +28,9 @@ import {
   clearStudentSuccess,
 } from "../../../features/admin/student/adminStudentSlice";
 
-import styles from "./StudentList.module.css";
+import { fetchCourseOverview } from "../../../features/admin/dashboard/adminDashboardThunks";
 
-const SKILL_OPTIONS = [
-  "React",
-  "Node.js",
-  "JavaScript",
-  "Python",
-  "UI/UX",
-  "MongoDB",
-];
+import styles from "./StudentList.module.css";
 
 const StudentList = () => {
   const dispatch = useDispatch();
@@ -51,6 +44,8 @@ const StudentList = () => {
     success,
     message,
   } = useSelector((state) => state.adminStudent);
+
+  const { courses = [] } = useSelector((state) => state.adminDashboard);
 
   /* local state */
   const [search, setSearch] = useState("");
@@ -83,6 +78,11 @@ const StudentList = () => {
       }),
     );
   }, [dispatch, debouncedSearch, skill, status, page, limit]);
+
+  /* fetch course titles for skill filter */
+  useEffect(() => {
+    dispatch(fetchCourseOverview());
+  }, [dispatch]);
 
   /* clear messages */
   useEffect(() => {
@@ -140,6 +140,9 @@ const StudentList = () => {
   const totalStudents = pagination.total || students.length || 0;
   const activeStudents = students.filter((student) => student.isActive).length;
   const hasFilters = Boolean(search || skill || status);
+  const skillOptions = [
+    ...new Set(courses.map((course) => course.title).filter(Boolean)),
+  ];
 
   return (
     <div className={styles.container}>
@@ -239,7 +242,7 @@ const StudentList = () => {
               aria-label="Filter by skill"
             >
               <option value="">All Skills</option>
-              {SKILL_OPTIONS.map((option) => (
+              {skillOptions.map((option) => (
                 <option key={option} value={option}>
                   {option}
                 </option>
