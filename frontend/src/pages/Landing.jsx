@@ -604,7 +604,7 @@ const Landing = () => {
               </div>
             )}
 
-            {coursesLoading && (
+            {coursesLoading && courses.length === 0 && (
               <div className="ls-courses-grid">
                 {Array.from({ length: 6 }).map((_, i) => (
                   <div className="ls-course-card ls-course-skeleton" key={i}>
@@ -622,7 +622,7 @@ const Landing = () => {
               </div>
             )}
 
-            {!coursesLoading && coursesError && (
+            {!coursesLoading && coursesError && courses.length === 0 && (
               <div className="ls-courses-empty">
                 <div className="ls-courses-empty-icon">⚠️</div>
                 <h3>Could not load courses</h3>
@@ -661,7 +661,7 @@ const Landing = () => {
               </div>
             )}
 
-            {!coursesLoading && !coursesError && courses.length > 0 && (
+            {courses.length > 0 && (
               <>
                 <div className="ls-courses-count">
                   Showing <strong>{courses.length}</strong> of{" "}
@@ -694,15 +694,20 @@ const Landing = () => {
                     return (
                       <article className="ls-course-card" key={course._id}>
                         <div className={`ls-course-media ls-tone-${tone}`}>
-                          {course.thumbnailUrl ? (
+                          <span className="ls-course-glyph">{glyph}</span>
+
+                          {course.thumbnailUrl && (
                             <img
                               className="ls-course-thumb"
                               src={course.thumbnailUrl}
                               alt={course.title}
-                              loading="lazy"
+                              loading="eager"
+                              fetchPriority="high"
+                              decoding="async"
+                              onError={(e) => {
+                                e.currentTarget.style.display = "none";
+                              }}
                             />
-                          ) : (
-                            <span className="ls-course-glyph">{glyph}</span>
                           )}
 
                           {isNewCourse(course.publishedAt) && (

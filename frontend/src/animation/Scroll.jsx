@@ -4,23 +4,39 @@ function ScrollReveal({ children, className = "" }) {
   const ref = useRef(null);
 
   useEffect(() => {
+    const node = ref.current;
+
+    if (!node) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      node.classList.add("show");
+
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add("show");
-          observer.unobserve(entry.target);
+          node.classList.add("show");
+          observer.unobserve(node);
         }
       },
       {
-        threshold: 0.15,
+        threshold: 0,
+        rootMargin: "0px 0px -8% 0px",
       },
     );
 
-    if (ref.current) {
-      observer.observe(ref.current);
-    }
+    observer.observe(node);
 
-    return () => observer.disconnect();
+    const fallback = window.setTimeout(() => {
+      node.classList.add("show");
+    }, 1200);
+
+    return () => {
+      observer.disconnect();
+      window.clearTimeout(fallback);
+    };
   }, []);
 
   return (

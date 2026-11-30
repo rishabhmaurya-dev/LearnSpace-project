@@ -433,13 +433,16 @@
 /* featured courses */
 .ls-courses-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
   gap: 1.1rem;
+  width: 100%;
 }
 
 .ls-course-card {
   display: flex;
   flex-direction: column;
+  min-width: 0;
+  width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 16px;
@@ -465,7 +468,8 @@
 
 .ls-course-media {
   position: relative;
-  height: 90px;
+  width: 100%;
+  aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -542,7 +546,8 @@
   z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
 }
 
 .ls-course-updated {
@@ -1977,9 +1982,6 @@
     padding-top: 3.5rem;
   }
 
-  .ls-courses-grid {
-    margin: 25px;
-  }
   .ls-modules-grid {
     margin: 25px;
   }
@@ -2034,8 +2036,8 @@
   }
 
   .ls-courses-grid {
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 0.9rem;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
   }
 
   .ls-course-footer {
@@ -2049,7 +2051,7 @@
   }
 
   .ls-course-filters {
-    justify-content: flex-center;
+    justify-content: flex-start;
     flex-wrap: nowrap;
     overflow-x: auto;
     -webkit-overflow-scrolling: touch;

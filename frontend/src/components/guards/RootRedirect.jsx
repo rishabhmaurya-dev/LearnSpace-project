@@ -1,6 +1,5 @@
 import { Navigate } from "react-router-dom";
 import { useSelector } from "react-redux";
-import Loader from "../ui/Loader";
 import Landing from "../../pages/Landing";
 const RootRedirect = () => {
   const { user, isAuthenticated, rehydrating } = useSelector(
@@ -8,7 +7,7 @@ const RootRedirect = () => {
   );
 
   if (rehydrating) {
-    return <Loader fullScreen message="Checking authentication..." />;
+    return <Landing />;
   }
 
   if (!isAuthenticated || !user) {
