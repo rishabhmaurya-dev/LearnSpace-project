@@ -123,8 +123,6 @@ const MyProfile = () => {
     <div className={styles.profilePage}>
       {/* hero profile banner card */}
       <div className={styles.heroCard}>
-        <br />
-
         <div className={styles.heroBody}>
           <div className={styles.avatarWrap}>
             {avatarPreview ? (

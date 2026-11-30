@@ -28,7 +28,7 @@
 }
 
 .heroBody {
-  padding: 0 28px 24px 28px;
+  padding: 24px 28px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -44,7 +44,6 @@
 }
 
 .avatarWrap {
-  margin-top: -50px;
   width: 100px;
   height: 100px;
   border-radius: var(--radius-full);

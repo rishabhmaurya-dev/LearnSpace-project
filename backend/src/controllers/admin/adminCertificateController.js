@@ -421,11 +421,26 @@ export async function sendCertificate(req, res) {
     // 4. Update verified skills
     // -----------------------------------------------------
 
+    const skill = course.title?.trim();
     const category = course.category?.trim();
 
-    if (!category) {
-      console.log("[certificate] Course category is empty");
+    if (!skill) {
+      console.log("[certificate] Course title is empty");
     } else {
+      if (category && category !== skill) {
+        await StudentProfile.updateOne(
+          {
+            userId: student._id,
+          },
+
+          {
+            $pull: {
+              verifiedSkills: category,
+            },
+          },
+        );
+      }
+
       const updatedStudent = await StudentProfile.findOneAndUpdate(
         {
           userId: student._id,
@@ -433,7 +448,7 @@ export async function sendCertificate(req, res) {
 
         {
           $addToSet: {
-            verifiedSkills: category,
+            verifiedSkills: skill,
           },
         },
 
@@ -649,12 +664,18 @@ export async function deleteCertificate(req, res) {
 
       if (remainingCertificates === 0) {
         const course = await Course.findById(certificate.courseId)
-          .select("category")
+          .select("title category")
           .lean();
 
-        const category = course?.category?.trim();
+        const skill =
+          course?.title?.trim() ||
+          String(certificate.metadata?.entityName || "").trim();
 
-        if (category) {
+        const skillsToRemove = [skill, course?.category?.trim()].filter(
+          Boolean,
+        );
+
+        if (skillsToRemove.length > 0) {
           await StudentProfile.updateOne(
             {
               userId: certificate.studentId,
@@ -662,7 +683,9 @@ export async function deleteCertificate(req, res) {
 
             {
               $pull: {
-                verifiedSkills: category,
+                verifiedSkills: {
+                  $in: skillsToRemove,
+                },
               },
             },
           );
