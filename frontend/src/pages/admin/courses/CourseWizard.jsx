@@ -63,6 +63,9 @@ const CourseWizard = ({ mode, courseId }) => {
     lessonsLoading,
     operationLoading,
     uploadLoading,
+    uploadingLessonId,
+    uploadedLessonFileNames,
+    uploadedMcqFileNames,
     error,
     success,
     message,
@@ -230,6 +233,9 @@ const CourseWizard = ({ mode, courseId }) => {
             lessons={lessons}
             loading={lessonsLoading}
             uploading={uploadLoading}
+            uploadingLessonId={uploadingLessonId}
+            uploadedLessonFileNames={uploadedLessonFileNames}
+            uploadedMcqFileNames={uploadedMcqFileNames}
             error={error}
             success={success}
             message={message}

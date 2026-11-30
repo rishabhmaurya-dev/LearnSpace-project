@@ -43,6 +43,9 @@ const LessonsStep = ({
   lessons,
   loading,
   uploading,
+  uploadingLessonId,
+  uploadedLessonFileNames = [],
+  uploadedMcqFileNames = {},
   error,
   success,
   message,
@@ -105,11 +108,15 @@ const LessonsStep = ({
   };
 
   const handleMcqFile = (lessonId, e) => {
-    const file = e.target.files?.[0];
+    const input = e.target;
+
+    const file = input.files?.[0];
 
     if (!file) return;
 
     onUploadMcq(lessonId, file);
+
+    input.value = "";
   };
 
   const downloadTemplate = () => {
@@ -186,11 +193,17 @@ const LessonsStep = ({
             />
           </div>
 
-          {uploading && (
+          {uploading && !uploadingLessonId && (
             <div className={styles.hint}>
               <span className={styles.spinner}></span> Uploading...
             </div>
           )}
+
+          {uploadedLessonFileNames.map((name, index) => (
+            <div className={styles.fileName} key={`${name}-${index}`}>
+              <span>{name}</span>
+            </div>
+          ))}
 
           <div className={styles.headerActions}>
             <button
@@ -315,6 +328,12 @@ const LessonsStep = ({
                           } uploaded`
                         : "No MCQs yet — every lesson needs 1+ MCQ to publish"}
                     </small>
+
+                    {uploadedMcqFileNames[lesson._id] && (
+                      <span className={styles.mcqCsvName}>
+                        {uploadedMcqFileNames[lesson._id]}
+                      </span>
+                    )}
                   </div>
 
                   <input
@@ -328,7 +347,15 @@ const LessonsStep = ({
                     htmlFor={`mcq-${lesson._id}`}
                     className={styles.fileBtn}
                   >
-                    {uploading ? "Uploading..." : "⬆ Upload MCQ CSV"}
+                    {uploadingLessonId === lesson._id ? (
+                      <>
+                        <span className={styles.spinner}></span> Uploading...
+                      </>
+                    ) : lesson.mcqCount > 0 ? (
+                      "⬆ Reupload MCQ CSV"
+                    ) : (
+                      "⬆ Upload MCQ CSV"
+                    )}
                   </label>
 
                   {lesson.mcqCount > 0 && (

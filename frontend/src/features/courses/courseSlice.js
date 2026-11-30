@@ -46,6 +46,12 @@ const initialState = {
 
   uploadLoading: false,
 
+  uploadingLessonId: null,
+
+  uploadedLessonFileNames: [],
+
+  uploadedMcqFileNames: {},
+
   error: null,
 
   success: false,
@@ -85,6 +91,12 @@ const courseSlice = createSlice({
       state.operationLoading = false;
 
       state.uploadLoading = false;
+
+      state.uploadingLessonId = null;
+
+      state.uploadedLessonFileNames = [];
+
+      state.uploadedMcqFileNames = {};
 
       state.error = null;
 
@@ -361,6 +373,13 @@ const courseSlice = createSlice({
           (a, b) => a.lessonNumber - b.lessonNumber,
         );
 
+        if (action.meta.arg?.file?.name) {
+          state.uploadedLessonFileNames = [
+            ...state.uploadedLessonFileNames,
+            action.meta.arg.file.name,
+          ];
+        }
+
         state.success = true;
 
         state.message =
@@ -426,6 +445,15 @@ const courseSlice = createSlice({
           (a, b) => a.lessonNumber - b.lessonNumber,
         );
 
+        const names = (action.meta.arg?.files || [])
+          .map((file) => file?.name)
+          .filter(Boolean);
+
+        state.uploadedLessonFileNames = [
+          ...state.uploadedLessonFileNames,
+          ...names,
+        ];
+
         state.success = true;
 
         state.message =
@@ -458,6 +486,8 @@ const courseSlice = createSlice({
           (lesson) => lesson._id !== deletedId,
         );
 
+        delete state.uploadedMcqFileNames[deletedId];
+
         state.success = true;
 
         state.message =
@@ -473,8 +503,10 @@ const courseSlice = createSlice({
       });
 
     builder
-      .addCase(uploadLessonMcqCsv.pending, (state) => {
+      .addCase(uploadLessonMcqCsv.pending, (state, action) => {
         state.uploadLoading = true;
+
+        state.uploadingLessonId = action.meta.arg.lessonId;
 
         state.success = false;
 
@@ -484,6 +516,8 @@ const courseSlice = createSlice({
       .addCase(uploadLessonMcqCsv.fulfilled, (state, action) => {
         state.uploadLoading = false;
 
+        state.uploadingLessonId = null;
+
         const lessonId = action.meta.arg.lessonId;
 
         state.lessons = state.lessons.map((lesson) =>
@@ -491,6 +525,10 @@ const courseSlice = createSlice({
             ? { ...lesson, mcqCount: action.payload.count }
             : lesson,
         );
+
+        if (action.meta.arg.file?.name) {
+          state.uploadedMcqFileNames[lessonId] = action.meta.arg.file.name;
+        }
 
         state.success = true;
 
@@ -500,6 +538,8 @@ const courseSlice = createSlice({
 
       .addCase(uploadLessonMcqCsv.rejected, (state, action) => {
         state.uploadLoading = false;
+
+        state.uploadingLessonId = null;
 
         state.success = false;
 
@@ -544,6 +584,8 @@ const courseSlice = createSlice({
         state.lessons = state.lessons.map((lesson) =>
           lesson._id === lessonId ? { ...lesson, mcqCount: 0 } : lesson,
         );
+
+        delete state.uploadedMcqFileNames[lessonId];
 
         state.selectedLessonMcqs = [];
 

@@ -392,3 +392,6 @@ Feature folders (each: `*Api.js` + `*Thunks.js` + `*Slice.js`):
 ## 14. One-Paragraph Summary (the "TL;DR" to give your AI)
 
 LearnSpace is a JWT-secured, role-based LMS: students progress through published courses one lesson at a time (each lesson quiz gates the next), must hit 100% lesson completion to take a 10–50 question final quiz, and passing it unlocks a capstone submission (GitHub repo + demo URL). An admin approves the capstone, which marks the course complete; the admin can then **Preview** a PDF certificate (rendered by PDFKit from `certificate.png` with the name/course/date/code/score drawn onto measured anchors, the legacy QR covered and replaced with a website-QR, and three administrator names — Anish, Rishabh, Raj — drawn in Kalam handwriting on their signature lines, issued under "LearnSpace") and hit **Issue & Send**, which writes the PDF to `uploads/certificates/`, creates a `Certificate` record (status SENT, code `SBF-YEAR-RANDOM`), adds the course category to the student's verified skills, and flags the capstone as issued. The student then sees the certificate in their dashboard and can download/view it. A background reconcile step self-cleans orphans/duplicates and keeps capstone flags in sync with manual DB edits.
+
+
+
