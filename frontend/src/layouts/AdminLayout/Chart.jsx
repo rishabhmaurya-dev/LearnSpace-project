@@ -1,5 +1,4 @@
 import { useMemo } from "react";
-
 import {
   Chart as ChartJS,
   CategoryScale,
@@ -9,10 +8,8 @@ import {
   Tooltip,
   Filler,
 } from "chart.js";
-
 import { Line } from "react-chartjs-2";
 import { useSelector } from "react-redux";
-
 import styles from "./Chart.module.css";
 
 ChartJS.register(
@@ -27,7 +24,8 @@ ChartJS.register(
 const FALLBACK_THEME = {
   primary: "#237a4b",
   secondary: "#2e8f5b",
-  success: "#22c55e",
+  courses: "#d97706", // 👈 Dark Amber (Light background par ekdam clear dikhega)
+  success: "#16a34a",
   accentPurple: "#174f34",
   textSecondary: "rgba(23, 34, 28, 0.72)",
   textMuted: "rgba(23, 34, 28, 0.6)",
@@ -42,9 +40,11 @@ const StatisticsChart = () => {
     const root = getComputedStyle(document.documentElement);
 
     return {
-      primary: root.getPropertyValue("--primary").trim() || FALLBACK_THEME.primary,
+      primary:
+        root.getPropertyValue("--primary").trim() || FALLBACK_THEME.primary,
       secondary:
         root.getPropertyValue("--secondary").trim() || FALLBACK_THEME.secondary,
+      courses: FALLBACK_THEME.courses, // 👈 CSS ke light --secondary ko bypass kar diya
       success:
         root.getPropertyValue("--success").trim() || FALLBACK_THEME.success,
       accentPurple:
@@ -54,7 +54,8 @@ const StatisticsChart = () => {
         root.getPropertyValue("--text-secondary").trim() ||
         FALLBACK_THEME.textSecondary,
       textMuted:
-        root.getPropertyValue("--text-muted").trim() || FALLBACK_THEME.textMuted,
+        root.getPropertyValue("--text-muted").trim() ||
+        FALLBACK_THEME.textMuted,
       border: root.getPropertyValue("--border").trim() || FALLBACK_THEME.border,
     };
   }, []);
@@ -70,7 +71,6 @@ const StatisticsChart = () => {
   }, [growth]);
 
   const labels = studentsSeries.map((point) => point.label);
-
   const hasData = labels.length > 0;
 
   const totals = {
@@ -90,7 +90,6 @@ const StatisticsChart = () => {
         borderColor: theme.primary,
         backgroundColor: (context) => {
           const { ctx, chartArea } = context.chart;
-
           if (!chartArea) return "rgba(35, 122, 75, 0.08)";
 
           const gradient = ctx.createLinearGradient(
@@ -99,10 +98,8 @@ const StatisticsChart = () => {
             0,
             chartArea.bottom,
           );
-
           gradient.addColorStop(0, "rgba(35, 122, 75, 0.28)");
           gradient.addColorStop(1, "rgba(35, 122, 75, 0)");
-
           return gradient;
         },
         borderWidth: 3,
@@ -117,23 +114,21 @@ const StatisticsChart = () => {
         pointHoverBorderColor: "#ffffff",
         pointHoverBorderWidth: 2,
       },
-
       {
         label: "Courses Created",
         data: coursesSeries.map((point) => point.count),
-        borderColor: theme.secondary,
+        borderColor: theme.courses, // 👈 Naya dark contrast color
         backgroundColor: "transparent",
-        borderWidth: 2,
+        borderWidth: 2.5,
         borderDash: [6, 5],
         tension: 0.4,
         fill: false,
-        pointBackgroundColor: theme.secondary,
+        pointBackgroundColor: theme.courses, // 👈 Naya dark contrast color
         pointBorderColor: "#ffffff",
         pointBorderWidth: 2,
-        pointRadius: 3,
+        pointRadius: 4,
         pointHoverRadius: 6,
       },
-
       {
         label: "Certificates Issued",
         data: certificatesSeries.map((point) => point.count),
@@ -156,89 +151,51 @@ const StatisticsChart = () => {
 
   const chartOptions = {
     responsive: true,
-
     maintainAspectRatio: false,
-
     interaction: {
       intersect: false,
       mode: "index",
     },
-
     plugins: {
       legend: {
         display: false,
       },
-
       tooltip: {
         backgroundColor: "#ffffff",
-
         titleColor: "#17221c",
-
         bodyColor: "#405047",
-
         borderColor: "rgba(23, 34, 28, 0.12)",
-
         borderWidth: 1,
-
         padding: 12,
-
         displayColors: true,
-
         boxWidth: 8,
-
         boxHeight: 8,
-
         boxPadding: 4,
-
         usePointStyle: true,
       },
     },
-
     scales: {
       x: {
-        border: {
-          display: false,
-        },
-
-        grid: {
-          display: false,
-        },
-
+        border: { display: false },
+        grid: { display: false },
         ticks: {
           color: theme.textMuted,
-
-          font: {
-            size: 12,
-            weight: "500",
-          },
-
+          font: { size: 12, weight: "500" },
           padding: 8,
         },
       },
-
       y: {
         beginAtZero: true,
-
-        border: {
-          display: false,
-        },
-
+        border: { display: false },
         grid: {
           color: "rgba(112, 128, 118, 0.14)",
-
           drawTicks: false,
         },
-
         ticks: {
           color: theme.textMuted,
-
           precision: 0,
-
           padding: 10,
-
-          font: {
-            size: 11,
-          },
+          font: { size: 11 },
         },
       },
     },
@@ -246,7 +203,7 @@ const StatisticsChart = () => {
 
   const legendItems = [
     { label: "Students", value: totals.students, color: theme.primary },
-    { label: "Courses", value: totals.courses, color: theme.secondary },
+    { label: "Courses", value: totals.courses, color: theme.courses }, // 👈 Legend dot bhi match karega
     {
       label: "Certificates",
       value: totals.certificates,
@@ -259,9 +216,7 @@ const StatisticsChart = () => {
       <div className={styles.chartHeader}>
         <div>
           <span className={styles.chartEyebrow}>GROWTH TRENDS</span>
-
           <h2>Last 6 Months</h2>
-
           <p>Students joining, courses created &amp; certificates issued</p>
         </div>
 
@@ -280,9 +235,7 @@ const StatisticsChart = () => {
                   className={styles.legendDot}
                   style={{ background: item.color }}
                 />
-
                 <strong>{item.value}</strong>
-
                 <small>{item.label}</small>
               </div>
             ))}
