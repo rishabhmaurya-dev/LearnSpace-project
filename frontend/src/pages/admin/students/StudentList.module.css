@@ -598,6 +598,175 @@
   gap: 8px;
 }
 
+/* ---------- student cards (mobile / tablet) ---------- */
+
+.cardGrid {
+  display: none;
+}
+
+.studentCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: var(--shadow-convex-sm);
+  box-sizing: border-box;
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+.studentCard:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--card-shadow);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardIdentity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.cardAvatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--bg-tertiary);
+  color: var(--primary-dark);
+  font-size: 16px;
+  font-weight: 700;
+  overflow: hidden;
+  box-shadow: var(--shadow-convex-xs);
+}
+
+.cardAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cardHead .statusBadge {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.cardSkills {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.cardSectionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.cardSectionLabel svg {
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.cardStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.statItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  padding: 10px 8px;
+}
+
+.statItem + .statItem {
+  border-left: 1px solid var(--border-subtle);
+}
+
+.statIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.statBody {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.statBody strong {
+  font-family: var(--font-heading);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}
+
+.statBody .statDate {
+  font-size: 12.5px;
+}
+
+.statBody span {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cardActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.cardBtn {
+  width: 100%;
+  height: 40px;
+  padding: 0 8px;
+  font-size: 12.5px;
+}
+
 /* ---------- skeleton ---------- */
 
 .skeletonHead,
@@ -642,6 +811,69 @@
   50% {
     opacity: 0.45;
   }
+}
+
+.cardGridSkeleton {
+  display: none;
+  gap: 12px;
+}
+
+.skeletonCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-sizing: border-box;
+}
+
+.skeletonCardHead {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.skeletonAvatar {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: 50%;
+}
+
+.skeletonBarShort {
+  width: 45%;
+  height: 14px;
+}
+
+.skeletonBarMedium {
+  width: 65%;
+  height: 10px;
+}
+
+.skeletonStats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.skeletonStats .skeletonBar {
+  height: 24px;
+}
+
+.skeletonActions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.skeletonButton {
+  height: 40px;
+  border-radius: 6px;
 }
 
 /* ---------- pagination ---------- */
@@ -750,48 +982,21 @@
 /* ---------- responsive ---------- */
 
 @media (max-width: 1023px) {
-  .directoryHead {
+  .directory {
     display: none;
   }
 
-  .directoryRow {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    padding: 16px 18px;
+  .cardGrid,
+  .cardGridSkeleton {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
+}
 
-  .identity,
-  .skillTags,
-  .statusCell,
-  .rowActions {
-    grid-column: 1 / -1;
-  }
-
-  .skillTags {
-    padding-top: 2px;
-  }
-
-  .cellLabel {
-    display: inline;
-  }
-
-  .cellDate,
-  .cellNum {
-    justify-content: flex-start;
-  }
-
-  .rowActions {
-    justify-content: flex-start;
-  }
-
-  .skeletonHead {
-    display: none;
-  }
-
-  .skeletonRow {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    padding: 16px 18px;
+@media (min-width: 700px) {
+  .cardGrid,
+  .cardGridSkeleton {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -822,12 +1027,71 @@
     min-width: 0;
   }
 
-  .directoryRow {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .pagination {
     flex-wrap: wrap;
     justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .studentCard,
+  .skeletonCard {
+    padding: 14px;
+  }
+
+  .studentCard {
+    gap: 12px;
+  }
+
+  .cardAvatar,
+  .skeletonAvatar {
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+  }
+
+  .cardSkills {
+    padding: 10px 12px;
+  }
+
+  .statIcon {
+    display: none;
+  }
+
+  .statItem {
+    padding: 10px 6px;
+  }
+
+  .cardActions,
+  .skeletonActions {
+    gap: 8px;
+  }
+
+  .cardBtn {
+    height: 42px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cardHead {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .cardHead .statusBadge {
+    align-self: flex-start;
+    margin-top: 0;
+  }
+
+  .cardActions,
+  .skeletonActions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studentCard {
+    transition: none;
   }
 }

@@ -62,10 +62,11 @@ Both `.env` files are gitignored; names are read from code:
 | `REFRESH_TOKEN_SECRET` | Signs refresh JWT |
 | `ACCESS_TOKEN_EXPIRY` | e.g. `15m` (default `15m`) |
 | `REFRESH_TOKEN_EXPIRY` | e.g. `7d` (default `7d`) |
-| `CLIENT_URL` | Frontend base URL for reset links (default `http://localhost:5173`) |
-| `FRONTEND_URL` | Used as the certificate **verification QR URL** (see §Certificates) |
+| `CLIENT_URL` | Frontend base URL for reset links; `FRONTEND_URL` also accepted (falls back to request origin, then `http://localhost:5173`) |
+| `FRONTEND_URL` | Used as the certificate **verification QR URL** (see §Certificates); also accepted for reset links |
 | `NVIDIA_API_KEY` | LearnSpace AI (NVIDIA NIM chat completions) |
-| `EMAIL_USER` / `EMAIL_PASS` | Gmail + **App Password** for nodemailer |
+| `EMAIL_USER` / `EMAIL_PASS` | Gmail address + **16-char App Password** (spaces ignored) for nodemailer |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` | Optional SMTP overrides (defaults: `smtp.gmail.com`, `465`, `true`) |
 | `CLOUDINARY_CLOUD_NAME` / `CLOUDINARY_API_KEY` / `CLOUDINARY_API_SECRET` | Cloudinary uploads |
 
 ### Frontend (`frontend/.env`)

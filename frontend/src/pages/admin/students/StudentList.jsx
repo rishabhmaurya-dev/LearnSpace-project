@@ -2,7 +2,9 @@ import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import {
+  BadgeCheck,
   BookOpen,
+  CalendarDays,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -309,119 +311,253 @@ const StudentList = () => {
           )}
         </div>
       ) : (
-        <div className={styles.directory}>
-          <div className={styles.directoryHead}>
-            <span>Student</span>
-            <span>Verified Skills</span>
-            <span>Reputation</span>
-            <span>Courses</span>
-            <span>Joined</span>
-            <span>Status</span>
-            <span className={styles.headActionsLabel}>Actions</span>
-          </div>
+        <>
+          <div className={styles.directory}>
+            <div className={styles.directoryHead}>
+              <span>Student</span>
+              <span>Verified Skills</span>
+              <span>Reputation</span>
+              <span>Courses</span>
+              <span>Joined</span>
+              <span>Status</span>
+              <span className={styles.headActionsLabel}>Actions</span>
+            </div>
 
-          {students.map((student) => {
-            const skills = student.profile?.verifiedSkills || [];
-            const isActive = Boolean(student.isActive);
+            {students.map((student) => {
+              const skills = student.profile?.verifiedSkills || [];
+              const isActive = Boolean(student.isActive);
 
-            return (
-              <div className={styles.directoryRow} key={student._id}>
-                <div className={styles.identity}>
-                  <span className={styles.avatar}>
-                    {student.profile?.avatar ? (
-                      <img
-                        src={student.profile.avatar}
-                        alt={student.name || "Student avatar"}
-                      />
+              return (
+                <div className={styles.directoryRow} key={student._id}>
+                  <div className={styles.identity}>
+                    <span className={styles.avatar}>
+                      {student.profile?.avatar ? (
+                        <img
+                          src={student.profile.avatar}
+                          alt={student.name || "Student avatar"}
+                        />
+                      ) : (
+                        student.name?.charAt(0)?.toUpperCase() || "?"
+                      )}
+                    </span>
+
+                    <div className={styles.identityText}>
+                      <strong title={student.name}>
+                        {student.name || "Unknown Student"}
+                      </strong>
+                      <small title={student.email}>
+                        {student.email || "No email"}
+                      </small>
+                    </div>
+                  </div>
+
+                  <div className={styles.skillTags}>
+                    {skills.length ? (
+                      <>
+                        {skills.slice(0, 2).map((skillItem) => (
+                          <span className={styles.skillTag} key={skillItem}>
+                            {skillItem}
+                          </span>
+                        ))}
+                        {skills.length > 2 && (
+                          <span className={styles.skillTag}>
+                            +{skills.length - 2}
+                          </span>
+                        )}
+                      </>
                     ) : (
-                      student.name?.charAt(0)?.toUpperCase() || "?"
+                      <span className={styles.muted}>No verified skills</span>
                     )}
-                  </span>
+                  </div>
 
-                  <div className={styles.identityText}>
-                    <strong title={student.name}>
-                      {student.name || "Unknown Student"}
-                    </strong>
-                    <small title={student.email}>
-                      {student.email || "No email"}
-                    </small>
+                  <div className={styles.cellNum}>
+                    <span className={styles.cellLabel}>Reputation</span>
+                    <Star size={13} strokeWidth={2} />
+                    {student.profile?.reputationPoints || 0}
+                  </div>
+
+                  <div className={styles.cellNum}>
+                    <span className={styles.cellLabel}>Courses</span>
+                    <BookOpen size={13} strokeWidth={2} />
+                    {student.profile?.completedCoursesCount || 0}
+                  </div>
+
+                  <div className={styles.cellDate}>
+                    <span className={styles.cellLabel}>Joined</span>
+                    {formatDate(student.createdAt)}
+                  </div>
+
+                  <div className={styles.statusCell}>
+                    <span
+                      className={`${styles.statusBadge} ${
+                        isActive ? styles.statusActive : styles.statusBlocked
+                      }`}
+                    >
+                      <span className={styles.statusDot} />
+                      {isActive ? "Active" : "Blocked"}
+                    </span>
+                  </div>
+
+                  <div className={styles.rowActions}>
+                    <Link
+                      to={`/admin/students/${student._id}`}
+                      className={styles.btnMini}
+                    >
+                      View
+                    </Link>
+
+                    <button
+                      type="button"
+                      className={
+                        isActive ? styles.btnDanger : styles.btnSuccess
+                      }
+                      disabled={operationLoading}
+                      onClick={() => handleToggleStatus(student)}
+                    >
+                      {operationLoading
+                        ? "..."
+                        : isActive
+                          ? "Block"
+                          : "Activate"}
+                    </button>
                   </div>
                 </div>
+              );
+            })}
+          </div>
 
-                <div className={styles.skillTags}>
-                  {skills.length ? (
-                    <>
-                      {skills.slice(0, 2).map((skillItem) => (
-                        <span className={styles.skillTag} key={skillItem}>
-                          {skillItem}
-                        </span>
-                      ))}
-                      {skills.length > 2 && (
-                        <span className={styles.skillTag}>
-                          +{skills.length - 2}
+          <div className={styles.cardGrid}>
+            {students.map((student) => {
+              const skills = student.profile?.verifiedSkills || [];
+              const isActive = Boolean(student.isActive);
+
+              return (
+                <article className={styles.studentCard} key={student._id}>
+                  <div className={styles.cardHead}>
+                    <div className={styles.cardIdentity}>
+                      <span className={styles.cardAvatar}>
+                        {student.profile?.avatar ? (
+                          <img
+                            src={student.profile.avatar}
+                            alt={student.name || "Student avatar"}
+                          />
+                        ) : (
+                          student.name?.charAt(0)?.toUpperCase() || "?"
+                        )}
+                      </span>
+
+                      <div className={styles.identityText}>
+                        <strong title={student.name}>
+                          {student.name || "Unknown Student"}
+                        </strong>
+                        <small title={student.email}>
+                          {student.email || "No email"}
+                        </small>
+                      </div>
+                    </div>
+
+                    <span
+                      className={`${styles.statusBadge} ${
+                        isActive ? styles.statusActive : styles.statusBlocked
+                      }`}
+                    >
+                      <span className={styles.statusDot} />
+                      {isActive ? "Active" : "Blocked"}
+                    </span>
+                  </div>
+
+                  <div className={styles.cardSkills}>
+                    <span className={styles.cardSectionLabel}>
+                      <BadgeCheck size={13} strokeWidth={2} />
+                      Verified Skills
+                    </span>
+
+                    <div className={styles.skillTags}>
+                      {skills.length ? (
+                        <>
+                          {skills.slice(0, 3).map((skillItem) => (
+                            <span className={styles.skillTag} key={skillItem}>
+                              {skillItem}
+                            </span>
+                          ))}
+                          {skills.length > 3 && (
+                            <span className={styles.skillTag}>
+                              +{skills.length - 3}
+                            </span>
+                          )}
+                        </>
+                      ) : (
+                        <span className={styles.muted}>
+                          No verified skills yet
                         </span>
                       )}
-                    </>
-                  ) : (
-                    <span className={styles.muted}>No verified skills</span>
-                  )}
-                </div>
+                    </div>
+                  </div>
 
-                <div className={styles.cellNum}>
-                  <span className={styles.cellLabel}>Reputation</span>
-                  <Star size={13} strokeWidth={2} />
-                  {student.profile?.reputationPoints || 0}
-                </div>
+                  <div className={styles.cardStats}>
+                    <div className={styles.statItem}>
+                      <span className={styles.statIcon}>
+                        <Star size={15} strokeWidth={2} />
+                      </span>
+                      <div className={styles.statBody}>
+                        <strong>
+                          {student.profile?.reputationPoints || 0}
+                        </strong>
+                        <span>Reputation</span>
+                      </div>
+                    </div>
 
-                <div className={styles.cellNum}>
-                  <span className={styles.cellLabel}>Courses</span>
-                  <BookOpen size={13} strokeWidth={2} />
-                  {student.profile?.completedCoursesCount || 0}
-                </div>
+                    <div className={styles.statItem}>
+                      <span className={styles.statIcon}>
+                        <BookOpen size={15} strokeWidth={2} />
+                      </span>
+                      <div className={styles.statBody}>
+                        <strong>
+                          {student.profile?.completedCoursesCount || 0}
+                        </strong>
+                        <span>Courses</span>
+                      </div>
+                    </div>
 
-                <div className={styles.cellDate}>
-                  <span className={styles.cellLabel}>Joined</span>
-                  {formatDate(student.createdAt)}
-                </div>
+                    <div className={styles.statItem}>
+                      <span className={styles.statIcon}>
+                        <CalendarDays size={15} strokeWidth={2} />
+                      </span>
+                      <div className={styles.statBody}>
+                        <strong className={styles.statDate}>
+                          {formatDate(student.createdAt)}
+                        </strong>
+                        <span>Joined</span>
+                      </div>
+                    </div>
+                  </div>
 
-                <div className={styles.statusCell}>
-                  <span
-                    className={`${styles.statusBadge} ${
-                      isActive ? styles.statusActive : styles.statusBlocked
-                    }`}
-                  >
-                    <span className={styles.statusDot} />
-                    {isActive ? "Active" : "Blocked"}
-                  </span>
-                </div>
+                  <div className={styles.cardActions}>
+                    <Link
+                      to={`/admin/students/${student._id}`}
+                      className={`${styles.btnMini} ${styles.cardBtn}`}
+                    >
+                      View Profile
+                    </Link>
 
-                <div className={styles.rowActions}>
-                  <Link
-                    to={`/admin/students/${student._id}`}
-                    className={styles.btnMini}
-                  >
-                    View
-                  </Link>
-
-                  <button
-                    type="button"
-                    className={
-                      isActive ? styles.btnDanger : styles.btnSuccess
-                    }
-                    disabled={operationLoading}
-                    onClick={() => handleToggleStatus(student)}
-                  >
-                    {operationLoading
-                      ? "..."
-                      : isActive
-                        ? "Block"
-                        : "Activate"}
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
+                    <button
+                      type="button"
+                      className={`${isActive ? styles.btnDanger : styles.btnSuccess} ${styles.cardBtn}`}
+                      disabled={operationLoading}
+                      onClick={() => handleToggleStatus(student)}
+                    >
+                      {operationLoading
+                        ? "..."
+                        : isActive
+                          ? "Block Student"
+                          : "Activate Student"}
+                    </button>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </>
       )}
 
       {/* pagination */}
@@ -461,25 +597,61 @@ const StudentList = () => {
 
 /* loading placeholder */
 const ListSkeleton = ({ rows = 6 }) => (
-  <div className={styles.directory}>
-    <div className={styles.skeletonHead}>
-      {[...Array(7)].map((_, index) => (
-        <span key={index} className={styles.skeletonBar} />
+  <>
+    <div className={styles.directory}>
+      <div className={styles.skeletonHead}>
+        {[...Array(7)].map((_, index) => (
+          <span key={index} className={styles.skeletonBar} />
+        ))}
+      </div>
+
+      {[...Array(rows)].map((_, rowIndex) => (
+        <div className={styles.skeletonRow} key={rowIndex}>
+          <span className={styles.skeletonBar} />
+          <span className={styles.skeletonBar} />
+          <span className={styles.skeletonBar} />
+          <span className={styles.skeletonBar} />
+          <span className={styles.skeletonBar} />
+          <span className={styles.skeletonBar} />
+          <span className={styles.skeletonBar} />
+        </div>
       ))}
     </div>
 
-    {[...Array(rows)].map((_, rowIndex) => (
-      <div className={styles.skeletonRow} key={rowIndex}>
-        <span className={styles.skeletonBar} />
-        <span className={styles.skeletonBar} />
-        <span className={styles.skeletonBar} />
-        <span className={styles.skeletonBar} />
-        <span className={styles.skeletonBar} />
-        <span className={styles.skeletonBar} />
-        <span className={styles.skeletonBar} />
-      </div>
-    ))}
-  </div>
+    <div className={styles.cardGridSkeleton}>
+      {[...Array(rows)].map((_, cardIndex) => (
+        <div className={styles.skeletonCard} key={cardIndex}>
+          <div className={styles.skeletonCardHead}>
+            <span
+              className={`${styles.skeletonBar} ${styles.skeletonAvatar}`}
+            />
+            <span
+              className={`${styles.skeletonBar} ${styles.skeletonBarShort}`}
+            />
+          </div>
+
+          <span
+            className={`${styles.skeletonBar} ${styles.skeletonBarMedium}`}
+          />
+
+          <div className={styles.skeletonStats}>
+            <span className={styles.skeletonBar} />
+            <span className={styles.skeletonBar} />
+            <span className={styles.skeletonBar} />
+          </div>
+
+          <div className={styles.skeletonActions}>
+            <span
+              className={`${styles.skeletonBar} ${styles.skeletonButton}`}
+            />
+            <span
+              className={`${styles.skeletonBar} ${styles.skeletonButton}`}
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  </>
 );
 
 export default StudentList;

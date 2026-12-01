@@ -395,7 +395,16 @@ const CourseList = () => {
               course.capstoneProject?.title?.trim() ||
                 course.capstoneProject?.description?.trim(),
             );
-            const creatorName = course.createdBy?.name || "Unknown admin";
+            const creatorName =
+              course.createdBy?.name ||
+              course.createdByName ||
+              course.createdByEmail ||
+              "Admin";
+            const creatorMissing = !(
+              course.createdBy?.name ||
+              course.createdByName ||
+              course.createdByEmail
+            );
             const passMark = course.passingPercentage ?? 0;
 
             return (
@@ -482,7 +491,14 @@ const CourseList = () => {
                 </div>
 
                 <div className={styles.cardFooter}>
-                  <div className={styles.creator} title={creatorName}>
+                  <div
+                    className={`${styles.creator} ${creatorMissing ? styles.creatorMissing : ""}`}
+                    title={
+                      creatorMissing
+                        ? "Creator account is no longer available"
+                        : creatorName
+                    }
+                  >
                     <span className={styles.creatorAvatar} aria-hidden="true">
                       {creatorName.charAt(0).toUpperCase()}
                     </span>

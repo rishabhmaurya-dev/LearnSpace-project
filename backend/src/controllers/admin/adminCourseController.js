@@ -84,6 +84,8 @@ export const createCourse = async (req, res) => {
           : 70,
 
       createdBy: req.user._id,
+      createdByName: req.user.name,
+      createdByEmail: req.user.email,
 
       isPublished: false,
 

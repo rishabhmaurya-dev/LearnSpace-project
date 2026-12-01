@@ -115,6 +115,16 @@ const courseSchema = new mongoose.Schema(
       immutable: true,
     },
 
+    createdByName: {
+      type: String,
+      trim: true,
+    },
+
+    createdByEmail: {
+      type: String,
+      trim: true,
+    },
+
     isPublished: {
       type: Boolean,
       default: false,

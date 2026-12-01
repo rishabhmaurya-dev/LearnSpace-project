@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { ArrowUp } from "lucide-react";
 import "./Landing.css";
 import ScrollReveal from "../animation/Scroll";
 
@@ -91,6 +92,23 @@ const formatPublishedOn = (publishedAt) => {
     month: "short",
     year: "numeric",
   });
+};
+
+const trackCardPointer = (event) => {
+  const rect = event.currentTarget.getBoundingClientRect();
+  const x = (event.clientX - rect.left) / rect.width;
+  const y = (event.clientY - rect.top) / rect.height;
+
+  event.currentTarget.style.setProperty("--mx", `${x * 100}%`);
+  event.currentTarget.style.setProperty("--my", `${y * 100}%`);
+  event.currentTarget.style.setProperty("--ry", `${(x - 0.5) * 7}deg`);
+  event.currentTarget.style.setProperty("--rx", `${(0.5 - y) * 7}deg`);
+};
+
+const resetCardPointer = (event) => {
+  ["--mx", "--my", "--rx", "--ry"].forEach((property) =>
+    event.currentTarget.style.removeProperty(property),
+  );
 };
 
 // learner journey
@@ -413,6 +431,8 @@ const Landing = () => {
   const [openFaq, setOpenFaq] = useState(0);
   const [tourTab, setTourTab] = useState("learner");
   const [courseCategory, setCourseCategory] = useState("ALL");
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [showBackToTop, setShowBackToTop] = useState(false);
 
   const dispatch = useDispatch();
   const navigate = useNavigate();
@@ -433,6 +453,37 @@ const Landing = () => {
     );
   }, [dispatch, courseCategory]);
 
+  useEffect(() => {
+    let frame = 0;
+
+    const updateScroll = () => {
+      frame = 0;
+      const doc = document.documentElement;
+      const scrollable = doc.scrollHeight - window.innerHeight;
+
+      setScrollProgress(
+        scrollable > 0
+          ? Math.min(100, Math.max(0, (window.scrollY / scrollable) * 100))
+          : 0,
+      );
+      setShowBackToTop(window.scrollY > 520);
+    };
+
+    const onScroll = () => {
+      if (!frame) frame = window.requestAnimationFrame(updateScroll);
+    };
+
+    updateScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+
+    return () => {
+      if (frame) window.cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
   const courseCategoryPills = useMemo(
     () => [{ name: "All", count: total }, ...categories],
     [categories, total],
@@ -440,6 +491,12 @@ const Landing = () => {
 
   return (
     <div className="ls-landing">
+      <div
+        className="ls-scroll-progress"
+        style={{ transform: `scaleX(${scrollProgress / 100})` }}
+        aria-hidden="true"
+      />
+
       {/* navbar */}
       <nav className="ls-navbar">
         <div className="ls-container ls-nav-wrapper">
@@ -692,77 +749,87 @@ const Landing = () => {
                     ].filter(Boolean);
 
                     return (
-                      <article className="ls-course-card" key={course._id}>
-                        <div className={`ls-course-media ls-tone-${tone}`}>
-                          <span className="ls-course-glyph">{glyph}</span>
+                      <ScrollReveal
+                        key={course._id}
+                        className="ls-card-reveal"
+                        delay={Math.min(index, 7) * 70}
+                      >
+                        <article
+                          className="ls-course-card"
+                          onMouseMove={trackCardPointer}
+                          onMouseLeave={resetCardPointer}
+                        >
+                          <div className={`ls-course-media ls-tone-${tone}`}>
+                            <span className="ls-course-glyph">{glyph}</span>
 
-                          {course.thumbnailUrl && (
-                            <img
-                              className="ls-course-thumb"
-                              src={course.thumbnailUrl}
-                              alt={course.title}
-                              loading="eager"
-                              fetchPriority="high"
-                              decoding="async"
-                              onError={(e) => {
-                                e.currentTarget.style.display = "none";
-                              }}
-                            />
-                          )}
-
-                          {isNewCourse(course.publishedAt) && (
-                            <span className="ls-course-ribbon">New</span>
-                          )}
-
-                          <span className="ls-course-media-level">
-                            {formatCount(course.enrolledCount)} learners
-                          </span>
-                        </div>
-
-                        <div className="ls-course-body">
-                          <div className="ls-course-topline">
-                            <span className="ls-course-category">
-                              {course.category}
-                            </span>
-                            {publishedOn && (
-                              <span className="ls-course-updated">
-                                {publishedOn}
-                              </span>
+                            {course.thumbnailUrl && (
+                              <img
+                                className="ls-course-thumb"
+                                src={course.thumbnailUrl}
+                                alt={course.title}
+                                loading="eager"
+                                fetchPriority="high"
+                                decoding="async"
+                                onError={(e) => {
+                                  e.currentTarget.style.display = "none";
+                                }}
+                              />
                             )}
-                          </div>
 
-                          <h3 className="ls-course-title">{course.title}</h3>
+                            {isNewCourse(course.publishedAt) && (
+                              <span className="ls-course-ribbon">New</span>
+                            )}
 
-                          <p className="ls-course-subtitle">
-                            {course.description}
-                          </p>
-
-                          <ul className="ls-course-points">
-                            {includes.map((point) => (
-                              <li key={point}>
-                                <span className="ls-check">✓</span>
-                                {point}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-
-                        <div className="ls-course-footer">
-                          <div className="ls-course-price">
-                            <strong>Free</strong>
-                            <span className="ls-course-note">
-                              Lifetime access · No card needed
+                            <span className="ls-course-media-level">
+                              {formatCount(course.enrolledCount)} learners
                             </span>
                           </div>
 
-                          <button
-                            className="ls-btn ls-btn-primary ls-course-cta"
-                            onClick={() => navigate("/register")}
-                          >
-                            Enroll Now <span>→</span>
-                          </button>
-                        </div>
-                      </article>
+                          <div className="ls-course-body">
+                            <div className="ls-course-topline">
+                              <span className="ls-course-category">
+                                {course.category}
+                              </span>
+                              {publishedOn && (
+                                <span className="ls-course-updated">
+                                  {publishedOn}
+                                </span>
+                              )}
+                            </div>
+
+                            <h3 className="ls-course-title">{course.title}</h3>
+
+                            <p className="ls-course-subtitle">
+                              {course.description}
+                            </p>
+
+                            <ul className="ls-course-points">
+                              {includes.map((point) => (
+                                <li key={point}>
+                                  <span className="ls-check">✓</span>
+                                  {point}
+                                </li>
+                              ))}
+                            </ul>
+                          </div>
+
+                          <div className="ls-course-footer">
+                            <div className="ls-course-price">
+                              <strong>Free</strong>
+                              <span className="ls-course-note">
+                                Lifetime access · No card needed
+                              </span>
+                            </div>
+
+                            <button
+                              className="ls-btn ls-btn-primary ls-course-cta"
+                              onClick={() => navigate("/register")}
+                            >
+                              Enroll Now <span>→</span>
+                            </button>
+                          </div>
+                        </article>
+                      </ScrollReveal>
                     );
                   })}
                 </div>
@@ -795,12 +862,18 @@ const Landing = () => {
             </div>
 
             <div className="ls-modules-grid">
-              {MODULES.map((m) => (
-                <div className="ls-module-card" key={m.title}>
-                  <div className="ls-module-icon">{m.icon}</div>
-                  <h3>{m.title}</h3>
-                  <p>{m.desc}</p>
-                </div>
+              {MODULES.map((m, index) => (
+                <ScrollReveal
+                  key={m.title}
+                  className="ls-card-reveal"
+                  delay={(index % 4) * 80}
+                >
+                  <div className="ls-module-card">
+                    <div className="ls-module-icon">{m.icon}</div>
+                    <h3>{m.title}</h3>
+                    <p>{m.desc}</p>
+                  </div>
+                </ScrollReveal>
               ))}
             </div>
           </section>
@@ -822,12 +895,18 @@ const Landing = () => {
               </div>
 
               <div className="ls-flow-grid">
-                {FLOW.map((step) => (
-                  <div className="ls-flow-card" key={step.title}>
-                    <div className="ls-step-num">{step.step}</div>
-                    <h3>{step.title}</h3>
-                    <p>{step.desc}</p>
-                  </div>
+                {FLOW.map((step, index) => (
+                  <ScrollReveal
+                    key={step.title}
+                    className="ls-card-reveal"
+                    delay={(index % 3) * 90}
+                  >
+                    <div className="ls-flow-card">
+                      <div className="ls-step-num">{step.step}</div>
+                      <h3>{step.title}</h3>
+                      <p>{step.desc}</p>
+                    </div>
+                  </ScrollReveal>
                 ))}
               </div>
             </div>
@@ -1107,6 +1186,16 @@ const Landing = () => {
           </div>
         </footer>
       </ScrollReveal>
+
+      <button
+        type="button"
+        className={`ls-back-top ${showBackToTop ? "is-visible" : ""}`}
+        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        aria-label="Back to top"
+        title="Back to top"
+      >
+        <ArrowUp size={18} strokeWidth={2.4} />
+      </button>
     </div>
   );
 };

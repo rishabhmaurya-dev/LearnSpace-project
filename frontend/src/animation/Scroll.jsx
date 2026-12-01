@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import "./Scroll.css";
-function ScrollReveal({ children, className = "" }) {
+function ScrollReveal({ children, className = "", delay = 0 }) {
   const ref = useRef(null);
 
   useEffect(() => {
@@ -40,7 +40,11 @@ function ScrollReveal({ children, className = "" }) {
   }, []);
 
   return (
-    <div ref={ref} className={`scroll-reveal ${className}`}>
+    <div
+      ref={ref}
+      className={`scroll-reveal ${className}`}
+      style={delay ? { transitionDelay: `${delay}ms` } : undefined}
+    >
       {children}
     </div>
   );

@@ -629,6 +629,16 @@
   text-overflow: ellipsis;
 }
 
+.creatorMissing .creatorAvatar {
+  background: var(--bg-disabled);
+  color: var(--text-muted);
+}
+
+.creatorMissing .creatorName {
+  color: var(--text-muted);
+  font-weight: var(--font-weight-medium);
+}
+
 .cardActions {
   display: flex;
   align-items: center;

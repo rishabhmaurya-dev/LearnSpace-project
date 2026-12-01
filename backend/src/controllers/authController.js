@@ -137,16 +137,35 @@ export const refresh = async (req, res) => {
   }
 };
 
+const getFrontendUrl = (req) => {
+  const configured = process.env.CLIENT_URL || process.env.FRONTEND_URL;
+  if (configured) {
+    const url = configured.startsWith("http")
+      ? configured
+      : `https://${configured}`;
+    return url.replace(/\/$/, "");
+  }
+
+  const origin = req.get("origin");
+  if (origin) return origin.replace(/\/$/, "");
+
+  return "http://localhost:5173";
+};
+
 // 4. FORGOT PASSWORD
 export const forgotPassword = async (req, res) => {
   try {
     const { email } = req.body;
 
-    if (!email) {
-      return res.status(400).json({ message: "Email is required" });
+    if (!email || typeof email !== "string") {
+      return res.status(400).json({ message: "Valid email is required" });
     }
 
     const cleanEmail = email.toLowerCase().trim();
+    if (!/^\S+@\S+\.\S+$/.test(cleanEmail)) {
+      return res.status(400).json({ message: "Valid email is required" });
+    }
+
     const user = await User.findOne({ email: cleanEmail });
 
     if (!user) {
@@ -168,19 +187,31 @@ export const forgotPassword = async (req, res) => {
     user.resetPasswordExpires = Date.now() + 15 * 60 * 1000; // 15 Mins
     await user.save();
 
-    const frontendUrl = process.env.CLIENT_URL || "http://localhost:5173";
+    const frontendUrl = getFrontendUrl(req);
     const resetUrl = `${frontendUrl}/reset-password/${resetToken}`;
 
-    await sendResetLinkEmail(cleanEmail, resetUrl);
+    try {
+      await sendResetLinkEmail(cleanEmail, resetUrl);
+    } catch (mailError) {
+      user.resetPasswordToken = undefined;
+      user.resetPasswordExpires = undefined;
+      await user.save();
+      console.error("Password reset email failed:", mailError.message);
+      return res.status(503).json({
+        success: false,
+        message:
+          "Unable to send reset email right now. Please try again later or contact support.",
+      });
+    }
 
     return res.status(200).json({
       success: true,
       message: "Reset link sent to your email address.",
     });
   } catch (error) {
+    console.error("Forgot password error:", error.message);
     return res.status(500).json({
       message: "Server error while sending reset link",
-      error: error.message,
     });
   }
 };

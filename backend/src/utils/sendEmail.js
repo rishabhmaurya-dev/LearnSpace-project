@@ -1,12 +1,26 @@
 import nodemailer from "nodemailer";
-export const sendResetLinkEmail = async (toEmail, resetUrl) => {
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: process.env.EMAIL_USER, // Apni Gmail ID
-      pass: process.env.EMAIL_PASS, // Gmail App Password
-    },
+
+const createTransporter = () => {
+  const user = process.env.EMAIL_USER;
+  const pass = process.env.EMAIL_PASS?.replace(/\s/g, "");
+
+  if (!user || !pass) {
+    throw new Error("Email is not configured: set EMAIL_USER and EMAIL_PASS");
+  }
+
+  return nodemailer.createTransport({
+    host: process.env.SMTP_HOST || "smtp.gmail.com",
+    port: Number(process.env.SMTP_PORT) || 465,
+    secure: process.env.SMTP_SECURE !== "false",
+    auth: { user, pass },
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000,
   });
+};
+
+export const sendResetLinkEmail = async (toEmail, resetUrl) => {
+  const transporter = createTransporter();
 
   const mailOptions = {
     from: `"Security Team" <${process.env.EMAIL_USER}>`,
@@ -25,7 +39,8 @@ export const sendResetLinkEmail = async (toEmail, resetUrl) => {
     `,
   };
 
-  await transporter.sendMail(mailOptions);
+  const info = await transporter.sendMail(mailOptions);
+  return info;
 };
 
 // notify admin when a company submits for verification
@@ -34,13 +49,7 @@ export const sendCompanyVerificationRequestEmail = async (
   adminEmail,
   companyData,
 ) => {
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: process.env.EMAIL_USER,
-      pass: process.env.EMAIL_PASS,
-    },
-  });
+  const transporter = createTransporter();
 
   const adminUrl = process.env.CLIENT_URL || "http://localhost:5173";
 
@@ -69,5 +78,6 @@ export const sendCompanyVerificationRequestEmail = async (
     `,
   };
 
-  await transporter.sendMail(mailOptions);
+  const info = await transporter.sendMail(mailOptions);
+  return info;
 };
