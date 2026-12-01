@@ -3,7 +3,8 @@
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body, var(--font-heading));
-  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
 }
 
 .ls-scroll-progress {
@@ -21,8 +22,8 @@
 
 .ls-back-top {
   position: fixed;
-  right: 22px;
-  bottom: 22px;
+  right: clamp(14px, 3vw, 24px);
+  bottom: clamp(14px, 3vw, 24px);
   z-index: 80;
   display: inline-flex;
   align-items: center;
@@ -62,6 +63,7 @@
 .ls-card-reveal {
   display: flex;
   min-width: 0;
+  width: 100%;
 }
 
 .ls-card-reveal > * {
@@ -69,12 +71,15 @@
   min-width: 0;
 }
 
+/* Consistent left-right breathing room on mobile, tablet & laptop */
 .ls-container {
   width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding-left: 24px;
-  padding-right: 24px;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(18px, 4.5vw, 32px);
+  padding-right: clamp(18px, 4.5vw, 32px);
+  box-sizing: border-box;
 }
 
 /* navbar */
@@ -93,26 +98,27 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.75rem;
   height: 66px;
 }
 
 .ls-logo {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.55rem;
   text-decoration: none;
   font-family: var(--font-heading);
-  font-size: 1.3rem;
+  font-size: 1.28rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   color: var(--foreground);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .ls-logo-img {
-  width: 36px;
-  height: 36px;
+  width: 34px;
+  height: 34px;
   object-fit: contain;
   border-radius: 8px;
 }
@@ -127,7 +133,7 @@
 .ls-nav-links {
   display: flex;
   align-items: center;
-  gap: 1.8rem;
+  gap: 1.65rem;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -148,7 +154,8 @@
 .ls-nav-actions {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
+  flex-shrink: 0;
 }
 
 /* buttons */
@@ -160,10 +167,10 @@
   border: none;
   cursor: pointer;
   font-family: inherit;
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
-  height: 42px;
-  padding: 0 1.35rem;
+  height: 40px;
+  padding: 0 1.25rem;
   border-radius: 999px;
   transition: all var(--transition-fast);
   white-space: nowrap;
@@ -196,21 +203,22 @@
 /* hero */
 .ls-hero {
   position: relative;
-  padding: 5.5rem 24px 3.5rem;
+  padding-top: clamp(3.2rem, 7vw, 5.5rem);
+  padding-bottom: clamp(2.5rem, 5vw, 3.5rem);
   text-align: center;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1.2rem;
 }
 
 .ls-hero::before {
   content: "";
   position: absolute;
-  top: -120px;
+  top: -110px;
   left: 50%;
-  width: 900px;
-  height: 560px;
+  width: min(900px, 100vw);
+  height: 520px;
   transform: translateX(-50%);
   background:
     radial-gradient(
@@ -236,11 +244,11 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.42rem 1.1rem;
+  padding: 0.4rem 1rem;
   border-radius: 999px;
   background: var(--primary-soft);
   border: 1px solid var(--primary-border);
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--primary);
 }
@@ -267,11 +275,12 @@
 .ls-hero-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: clamp(2.3rem, 5.5vw, 3.9rem);
+  font-size: clamp(2rem, 5.2vw, 3.85rem);
   font-weight: 800;
   letter-spacing: -0.03em;
-  line-height: 1.08;
+  line-height: 1.1;
   color: var(--foreground);
+  max-width: 18ch;
 }
 
 .ls-gradient {
@@ -284,23 +293,24 @@
 .ls-hero-subtitle {
   max-width: 600px;
   margin: 0;
-  font-size: 1.02rem;
-  line-height: 1.7;
+  font-size: clamp(0.95rem, 1.8vw, 1.04rem);
+  line-height: 1.68;
   color: var(--text-secondary);
 }
 
 .ls-hero-cta {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
+  gap: 0.75rem;
   flex-wrap: wrap;
   justify-content: center;
+  width: 100%;
 }
 
 .ls-btn-hero {
-  height: 50px;
-  padding: 0 1.8rem;
-  font-size: 0.98rem;
+  height: 48px;
+  padding: 0 1.7rem;
+  font-size: 0.95rem;
 }
 
 .ls-hero-chips {
@@ -308,18 +318,18 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 0.55rem;
   max-width: 760px;
-  margin-top: 0.4rem;
+  margin-top: 0.3rem;
 }
 
 .ls-chip {
-  padding: 0.42rem 0.9rem;
+  padding: 0.4rem 0.85rem;
   border-radius: 999px;
   background: var(--bg-card);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-convex-xs);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   color: var(--text-secondary);
   transition:
@@ -337,7 +347,7 @@
 /* marquee */
 .ls-marquee-wrapper {
   overflow: hidden;
-  padding: 0.9rem 0;
+  padding: 0.85rem 0;
   border-top: 1px solid var(--border-subtle);
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-secondary);
@@ -345,7 +355,7 @@
 
 .ls-marquee-content {
   display: flex;
-  gap: 2.4rem;
+  gap: 2.2rem;
   width: max-content;
   animation: lsMarquee 30s linear infinite;
 }
@@ -362,9 +372,9 @@
 .ls-marquee-item {
   display: inline-flex;
   align-items: center;
-  gap: 2.4rem;
+  gap: 2.2rem;
   font-family: var(--font-mono);
-  font-size: 0.95rem;
+  font-size: 0.9rem;
   font-weight: 600;
   letter-spacing: 0.03em;
   color: var(--text-muted);
@@ -379,7 +389,8 @@
 
 /* sections */
 .ls-section {
-  padding: 4.5rem 0;
+  padding-top: clamp(3rem, 6vw, 4.5rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
 }
 
 .ls-section-alt {
@@ -390,41 +401,41 @@
 
 .ls-section-head {
   max-width: 660px;
-  margin: 0 auto 2.5rem;
+  margin: 0 auto 2.25rem;
   text-align: center;
 }
 
 .ls-section-eyebrow {
   display: inline-block;
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--primary);
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.65rem;
 }
 
 .ls-section-title {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.75rem;
   font-family: var(--font-heading);
-  font-size: clamp(1.7rem, 3.4vw, 2.4rem);
+  font-size: clamp(1.55rem, 3.4vw, 2.35rem);
   font-weight: 800;
   letter-spacing: -0.02em;
-  line-height: 1.15;
+  line-height: 1.18;
   color: var(--foreground);
 }
 
 .ls-section-subtitle {
   margin: 0;
-  font-size: 1rem;
-  line-height: 1.7;
+  font-size: clamp(0.92rem, 1.6vw, 1rem);
+  line-height: 1.68;
   color: var(--text-secondary);
 }
 
 /* modules grid */
 .ls-modules-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr));
   gap: 1rem;
 }
 
@@ -433,7 +444,7 @@
   background: var(--bg-card);
   border: 1px solid var(--border);
   border-radius: 16px;
-  padding: 1.4rem 1.35rem;
+  padding: 1.35rem 1.3rem;
   box-shadow: var(--shadow-convex-xs);
   overflow: hidden;
   transition:
@@ -475,13 +486,13 @@
   font-size: 1.3rem;
   background: var(--primary-soft);
   border: 1px solid var(--primary-border);
-  margin-bottom: 0.95rem;
+  margin-bottom: 0.9rem;
 }
 
 .ls-module-card h3 {
   margin: 0 0 0.4rem;
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--foreground);
 }
@@ -493,11 +504,11 @@
   color: var(--text-secondary);
 }
 
-/* featured courses */
+/* featured courses — 3-col on laptop, 2-col on tablet, 1-col on mobile */
 .ls-courses-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 228px), 1fr));
-  gap: 0.9rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
   width: 100%;
 }
 
@@ -512,7 +523,7 @@
   width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border);
-  border-radius: 13px;
+  border-radius: 16px;
   overflow: hidden;
   box-shadow: var(--shadow-convex-xs);
   transition:
@@ -527,7 +538,7 @@
     translateY(-4px);
   background:
     radial-gradient(
-      220px circle at var(--mx) var(--my),
+      240px circle at var(--mx) var(--my),
       var(--primary-soft),
       transparent 70%
     ),
@@ -542,19 +553,21 @@
 }
 
 .ls-course-points .ls-check {
-  width: 15px;
-  height: 15px;
-  font-size: 0.58rem;
+  width: 16px;
+  height: 16px;
+  font-size: 0.6rem;
 }
 
+/* Crisp 16:9 thumbnail box across mobile & desktop */
 .ls-course-media {
   position: relative;
   width: 100%;
-  aspect-ratio: 1.7 / 1;
+  aspect-ratio: 16 / 9;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
+  background-color: var(--bg-tertiary);
 }
 
 .ls-course-media::after {
@@ -567,7 +580,7 @@
     transparent 0
   );
   background-size: 15px 15px;
-  opacity: 0.55;
+  opacity: 0.45;
   pointer-events: none;
 }
 
@@ -597,17 +610,17 @@
 
 .ls-course-ribbon {
   position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
-  z-index: 1;
-  padding: 0.2rem 0.5rem;
+  top: 0.65rem;
+  left: 0.65rem;
+  z-index: 2;
+  padding: 0.22rem 0.6rem;
   border-radius: 999px;
-  font-size: 0.62rem;
+  font-size: 0.65rem;
   font-weight: 700;
   letter-spacing: 0.07em;
   text-transform: uppercase;
   color: #fff;
-  background: rgba(10, 20, 16, 0.34);
+  background: rgba(10, 20, 16, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.34);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
@@ -616,7 +629,7 @@
 .ls-course-glyph {
   position: relative;
   z-index: 1;
-  font-size: 1.95rem;
+  font-size: 2.2rem;
   line-height: 1;
   filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.25));
   transition: transform var(--transition-normal);
@@ -626,13 +639,15 @@
   transform: scale(1.08) rotate(-4deg);
 }
 
+/* Full-bleed responsive thumbnail without empty side bars */
 .ls-course-thumb {
   position: absolute;
   inset: 0;
   z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  display: block;
+  object-fit: cover;
   object-position: center;
   transition: transform var(--transition-normal);
 }
@@ -641,9 +656,25 @@
   transform: scale(1.04);
 }
 
+.ls-course-media-level {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.65rem;
+  z-index: 2;
+  padding: 0.22rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #fff;
+  background: rgba(10, 20, 16, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
 .ls-course-updated {
   flex-shrink: 0;
-  font-size: 0.66rem;
+  font-size: 0.72rem;
   font-weight: 500;
   color: var(--text-muted);
   white-space: nowrap;
@@ -662,21 +693,21 @@
   align-items: center;
   justify-content: center;
   flex-wrap: wrap;
-  gap: 0.45rem;
-  margin-bottom: 1.3rem;
+  gap: 0.5rem;
+  margin-bottom: 1.35rem;
 }
 
 .ls-course-pill {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.36rem 0.85rem;
+  padding: 0.4rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: var(--bg-card);
   color: var(--text-secondary);
   font-family: inherit;
-  font-size: 0.83rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   transition: all var(--transition-fast);
@@ -684,7 +715,7 @@
 }
 
 .ls-course-pill span {
-  padding: 0.05rem 0.4rem;
+  padding: 0.05rem 0.42rem;
   border-radius: 999px;
   background: var(--bg-tertiary);
   font-size: 0.72rem;
@@ -714,15 +745,15 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-bottom: 1.2rem;
-  font-size: 0.85rem;
+  margin-bottom: 1.25rem;
+  font-size: 0.86rem;
   color: var(--text-muted);
 }
 
 .ls-courses-count strong {
   font-weight: 700;
   color: var(--text-primary);
-  margin: 0 0.15rem;
+  margin: 0 0.2rem;
 }
 
 /* loading / empty states */
@@ -770,7 +801,7 @@
   flex-direction: column;
   align-items: center;
   gap: 0.6rem;
-  padding: 3rem 1.5rem;
+  padding: 2.75rem 1.5rem;
   text-align: center;
   background: var(--bg-card);
   border: 1px dashed var(--border-strong);
@@ -797,30 +828,16 @@
   color: var(--text-secondary);
 }
 
-.ls-course-media-level {
-  position: absolute;
-  bottom: 0.45rem;
-  right: 0.5rem;
-  z-index: 1;
-  padding: 0.18rem 0.5rem;
-  border-radius: 999px;
-  font-size: 0.62rem;
-  font-weight: 700;
-  color: #fff;
-  background: rgba(10, 20, 16, 0.42);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-}
-
 .ls-course-body {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.32rem;
-  padding: 0.72rem 0.85rem 0.8rem;
+  gap: 0.42rem;
+  padding: 0.95rem 1.05rem 1rem;
 }
 
 .ls-course-category {
-  font-size: 0.66rem;
+  font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -830,10 +847,10 @@
 .ls-course-title {
   margin: 0;
   font-family: var(--font-heading);
-  font-size: 0.96rem;
+  font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: -0.01em;
-  line-height: 1.28;
+  line-height: 1.3;
   color: var(--foreground);
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -844,48 +861,31 @@
 
 .ls-course-subtitle {
   margin: 0;
-  font-size: 0.8rem;
-  line-height: 1.5;
+  font-size: 0.84rem;
+  line-height: 1.52;
   color: var(--text-secondary);
   display: -webkit-box;
-  -webkit-line-clamp: 1;
-  line-clamp: 1;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
 
-.ls-course-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-}
-
-.ls-course-meta span {
-  padding: 0.28rem 0.6rem;
-  border-radius: 999px;
-  background: var(--bg-secondary);
-  border: 1px solid var(--border-subtle);
-  font-size: 0.77rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-  white-space: nowrap;
-}
-
 .ls-course-points {
   list-style: none;
-  margin: 0.2rem 0 0;
+  margin: 0.3rem 0 0;
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.36rem;
 }
 
 .ls-course-points li {
   display: flex;
   align-items: flex-start;
-  gap: 0.35rem;
-  font-size: 0.78rem;
-  line-height: 1.4;
+  gap: 0.42rem;
+  font-size: 0.81rem;
+  line-height: 1.42;
   color: var(--text-secondary);
 }
 
@@ -894,8 +894,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.55rem 0.85rem;
+  gap: 0.65rem;
+  padding: 0.72rem 1.05rem;
   border-top: 1px solid var(--border-subtle);
   background: var(--bg-secondary);
 }
@@ -903,13 +903,13 @@
 .ls-course-price {
   display: flex;
   flex-direction: column;
-  gap: 0.1rem;
+  gap: 0.12rem;
   min-width: 0;
 }
 
 .ls-course-price strong {
   font-family: var(--font-heading);
-  font-size: 1rem;
+  font-size: 1.05rem;
   font-weight: 800;
   letter-spacing: -0.02em;
   line-height: 1.1;
@@ -917,16 +917,16 @@
 }
 
 .ls-course-note {
-  font-size: 0.68rem;
+  font-size: 0.7rem;
   font-weight: 500;
   color: var(--text-muted);
 }
 
 .ls-course-cta {
   flex-shrink: 0;
-  height: 32px;
-  padding: 0 0.8rem;
-  font-size: 0.78rem;
+  height: 36px;
+  padding: 0 0.95rem;
+  font-size: 0.82rem;
 }
 
 .ls-course-cta span {
@@ -941,13 +941,13 @@
 .ls-courses-cta {
   display: flex;
   justify-content: center;
-  margin-top: 1.8rem;
+  margin-top: 2rem;
 }
 
 /* how it works */
 .ls-flow-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
   gap: 1rem;
 }
 
@@ -983,7 +983,7 @@
   background: var(--brand-gradient);
   color: var(--primary-contrast);
   box-shadow: var(--shadow-primary);
-  margin-bottom: 0.95rem;
+  margin-bottom: 0.9rem;
 }
 
 .ls-flow-card h3 {
@@ -1004,7 +1004,7 @@
 /* roles / workspaces */
 .ls-roles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -1162,7 +1162,7 @@
 
 /* mock app — shared chrome */
 .lm-shell {
-  min-width: 780px;
+  width: 100%;
   background: var(--bg-card);
   border: 1px solid var(--border-subtle);
   border-radius: 14px;
@@ -1238,6 +1238,7 @@
   padding: 1rem 1.3rem;
   border-bottom: 1px solid var(--border-subtle);
   background: var(--bg-card);
+  flex-wrap: wrap;
 }
 
 .lm-eyebrow {
@@ -1273,7 +1274,7 @@
 }
 
 .lm-progress-bg {
-  width: 120px;
+  width: 110px;
   height: 7px;
   background: var(--bg-tertiary);
   border-radius: 99px;
@@ -1350,6 +1351,7 @@
 
 .lm-content {
   flex: 1;
+  min-width: 0;
   padding: 1.3rem 1.4rem;
   display: flex;
   flex-direction: column;
@@ -1454,6 +1456,7 @@
   gap: 1rem;
   padding: 1.1rem 1.3rem;
   border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
 }
 
 .lm-badge-live {
@@ -1531,7 +1534,7 @@
 
 .lm-form-col {
   flex: 1;
-  min-width: 260px;
+  min-width: 240px;
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -1570,6 +1573,7 @@
 
 .lm-preview-col {
   width: 300px;
+  max-width: 100%;
   flex-shrink: 0;
 }
 
@@ -1609,6 +1613,7 @@
   display: flex;
   gap: 0.6rem;
   margin-top: 1rem;
+  flex-wrap: wrap;
 }
 
 /* mock — ai mentor */
@@ -1642,6 +1647,7 @@
   justify-content: center;
   font-size: 1.1rem;
   box-shadow: var(--shadow-primary);
+  flex-shrink: 0;
 }
 
 .lm-ai-sub {
@@ -1659,7 +1665,7 @@
 }
 
 .lm-bubble {
-  max-width: 72%;
+  max-width: 78%;
   padding: 0.85rem 1.1rem;
   border-radius: 16px;
   font-size: 0.86rem;
@@ -1773,6 +1779,7 @@
   justify-content: center;
   box-shadow: var(--shadow-primary);
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 /* certificate band */
@@ -1806,7 +1813,7 @@
 
 .ls-cert-band > div:nth-child(2) {
   flex: 1;
-  min-width: 260px;
+  min-width: 240px;
 }
 
 .ls-cert-band h2 {
@@ -1899,7 +1906,7 @@
 }
 
 .ls-faq-item.open .ls-faq-answer {
-  max-height: 260px;
+  max-height: 280px;
 }
 
 .ls-faq-answer p {
@@ -1985,7 +1992,7 @@
 
 /* footer */
 .ls-footer {
-  margin-top: 4.5rem;
+  margin-top: 4rem;
   background: var(--bg-card);
   border-top: 1px solid var(--border);
   padding: 3rem 0 1.75rem;
@@ -2010,7 +2017,7 @@
 
 .ls-footer-desc {
   margin: 0;
-  max-width: 30ch;
+  max-width: 32ch;
   font-size: 0.9rem;
   line-height: 1.7;
   color: var(--text-secondary);
@@ -2054,66 +2061,83 @@
   color: var(--text-muted);
 }
 
-/* responsive */
-@media (max-width: 900px) {
-  .ls-footer-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-
+/* tablet / small laptop (<= 960px) */
+@media (max-width: 960px) {
   .ls-nav-links {
     display: none;
   }
 
+  .ls-courses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .ls-roles {
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: 1fr;
   }
 
-  .ls-section {
-    padding: 3.5rem 0;
+  .ls-footer-grid {
+    grid-template-columns: 1fr 1fr;
   }
 
-  .ls-hero {
-    padding-top: 4.5rem;
+  .lm-lessons {
+    display: none;
   }
 }
 
+/* mobile (<= 640px) */
 @media (max-width: 640px) {
-  .ls-hero {
-    padding-top: 3.5rem;
+  .ls-container {
+    padding-left: 18px;
+    padding-right: 18px;
   }
 
-  .ls-courses-grid,
-  .ls-modules-grid,
-  .ls-flow-grid,
-  .ls-roles,
-  .ls-tour-panel,
-  .ls-faq,
-  .ls-cert-band,
-  .ls-cta-banner {
-    margin-left: 8px;
-    margin-right: 8px;
+  .ls-courses-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.15rem;
   }
 
-  .ls-hero-chips {
-    gap: 0.45rem;
+  /* Make thumbnail crisp & full-width on mobile screens */
+  .ls-course-media {
+    aspect-ratio: 16 / 9;
   }
 
-  .ls-hero-title {
-    font-size: clamp(1.9rem, 6vw, 2.5rem);
+  .ls-course-thumb {
+    object-fit: cover;
   }
 
-  .ls-cta-banner {
-    padding: 2rem 1.5rem;
-    justify-content: center;
-    text-align: center;
+  .ls-course-filters {
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 0.45rem;
+    scrollbar-width: none;
+  }
+
+  .ls-course-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .ls-course-pill {
+    flex-shrink: 0;
+  }
+
+  .ls-hero-cta {
+    flex-direction: column;
+    align-items: stretch;
+    max-width: 340px;
+  }
+
+  .ls-hero-cta .ls-btn-hero {
+    width: 100%;
   }
 
   .ls-cert-band {
-    padding: 1.8rem 1.5rem;
+    padding: 1.65rem 1.25rem;
     justify-content: center;
     text-align: center;
     flex-direction: column;
-    gap: 1.1rem;
+    gap: 1rem;
   }
 
   .ls-cert-band > div:nth-child(2) {
@@ -2122,7 +2146,16 @@
 
   .ls-cert-band .ls-btn-hero {
     width: 100%;
+  }
+
+  .ls-cta-banner {
+    padding: 1.85rem 1.35rem;
     justify-content: center;
+    text-align: center;
+  }
+
+  .ls-cta-banner .ls-btn {
+    width: 100%;
   }
 
   .ls-tour-tabs {
@@ -2132,6 +2165,11 @@
     -webkit-overflow-scrolling: touch;
     border-radius: 14px;
     padding: 0.25rem;
+    scrollbar-width: none;
+  }
+
+  .ls-tour-tabs::-webkit-scrollbar {
+    display: none;
   }
 
   .ls-tour-tab {
@@ -2140,204 +2178,85 @@
     font-size: 0.84rem;
   }
 
-  .ls-flow-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .ls-courses-grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
-  }
-
-  .ls-course-footer {
-    flex-direction: row;
-    align-items: center;
-    text-align: left;
-    padding: 0.5rem 0.85rem;
-  }
-
-  .ls-course-cta {
-    width: auto;
-  }
-
-  .ls-course-filters {
-    justify-content: flex-start;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 0.4rem;
-  }
-
-  .ls-course-pill {
-    flex-shrink: 0;
-  }
-
-  .ls-section {
-    padding: 3.5rem 0;
+  /* Responsive tour mockups on mobile */
+  .lm-shell {
+    flex-direction: column;
+    min-height: auto;
   }
 
   .lm-side {
-    width: 190px;
+    width: 100%;
+    flex-direction: row;
+    align-items: center;
+    overflow-x: auto;
+    border-right: none;
+    border-bottom: 1px solid var(--border-subtle);
+    padding: 0.65rem 0.8rem;
   }
 
-  .lm-lessons {
-    display: none;
+  .lm-side-logo {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding: 0 0.5rem 0 0;
+  }
+
+  .lm-nav {
+    white-space: nowrap;
+    padding: 0.4rem 0.6rem;
+    font-size: 0.78rem;
+  }
+
+  .lm-content {
+    padding: 1rem;
+  }
+
+  .lm-preview-col {
+    width: 100%;
+  }
+
+  .lm-bubble {
+    max-width: 90%;
+  }
+
+  .ls-footer-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
   }
 }
 
-@media (max-width: 480px) {
+/* compact phones (<= 440px) */
+@media (max-width: 440px) {
   .ls-container {
     padding-left: 16px;
     padding-right: 16px;
   }
 
-  .ls-back-top {
-    right: 14px;
-    bottom: 14px;
-    width: 38px;
-    height: 38px;
+  .ls-nav-wrapper {
+    height: 60px;
+  }
+
+  .ls-logo {
+    font-size: 1.1rem;
+    gap: 0.45rem;
+  }
+
+  .ls-logo-img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .ls-nav-actions .ls-btn {
+    height: 34px;
+    padding: 0 0.78rem;
+    font-size: 0.78rem;
   }
 
   .ls-course-note {
     display: none;
   }
 
-  .ls-nav-wrapper {
-    height: 62px;
-  }
-
-  .ls-logo {
-    font-size: 1.1rem;
-    gap: 0.5rem;
-  }
-
-  .ls-logo-img {
-    width: 32px;
-    height: 32px;
-  }
-
-  .ls-nav-actions .ls-btn-outline {
-    display: none;
-  }
-
-  .ls-btn {
-    padding: 0 1rem;
-  }
-
-  .ls-hero {
-    padding: 3.5rem 16px 3rem;
-    gap: 1.2rem;
-  }
-
-  .ls-hero-title {
-    font-size: 1.85rem;
-    line-height: 1.12;
-  }
-
-  .ls-hero-subtitle {
-    font-size: 0.98rem;
-  }
-
-  .ls-btn-hero {
-    height: 46px;
-    font-size: 0.92rem;
-  }
-
-  .ls-hero-chips {
-    gap: 0.4rem;
-  }
-
-  .ls-chip {
-    font-size: 0.8rem;
-    padding: 0.45rem 0.85rem;
-  }
-
-  .ls-section {
-    padding: 3rem 0;
-  }
-
-  .ls-section-title {
-    font-size: 1.5rem;
-  }
-
-  .ls-section-subtitle {
-    font-size: 0.94rem;
-  }
-
-  .ls-cert-band {
-    padding: 1.6rem 1.2rem;
-  }
-
-  .ls-cert-icon {
-    width: 56px;
-    height: 56px;
-    font-size: 1.5rem;
-    border-radius: 16px;
-  }
-
-  .ls-cert-band h2 {
-    font-size: 1.15rem;
-  }
-
-  .ls-cert-band p {
-    font-size: 0.88rem;
-  }
-
-  .ls-cta-banner {
-    padding: 2rem 1.25rem;
-  }
-
-  .ls-cta-banner h2 {
-    font-size: 1.35rem;
-  }
-
-  .ls-cta-banner .ls-btn {
-    width: 100%;
-    justify-content: center;
-  }
-
   .ls-role-card {
-    padding: 1.5rem;
-  }
-
-  .ls-role-card h3 {
-    font-size: 1.2rem;
-  }
-
-  .ls-faq-question {
-    font-size: 0.93rem;
-    padding: 1rem 1.1rem;
-  }
-
-  .ls-faq-answer p {
-    padding: 0 1.1rem 1.1rem;
-  }
-
-  .ls-footer {
-    padding: 2.5rem 0 1.5rem;
-  }
-
-  .ls-footer-grid {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
-
-  .ls-marquee-item {
-    font-size: 0.85rem;
-  }
-}
-
-@media (max-width: 360px) {
-  .ls-hero-title {
-    font-size: 1.65rem;
-  }
-
-  .ls-hero-chips {
-    max-width: 100%;
-  }
-
-  .ls-chip {
-    font-size: 0.76rem;
+    padding: 1.35rem;
   }
 }
 
@@ -2360,4 +2279,74 @@
   .ls-course-card:hover {
     transform: none;
   }
+}
+
+/* 1. Course Cards & Thumbnail Frame Border */
+.ls-course-card {
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+}
+
+.ls-course-card:hover {
+  border-color: var(--primary);
+}
+
+.ls-course-media {
+  border-bottom: 1.5px solid var(--border-strong);
+}
+
+.ls-course-footer {
+  border-top: 1.5px solid var(--border);
+}
+
+/* 2. Module Cards & Step Flow Cards */
+.ls-module-card,
+.ls-flow-card {
+  border: 1.5px solid var(--border-strong);
+}
+
+.ls-module-card:hover,
+.ls-flow-card:hover {
+  border-color: var(--primary);
+}
+
+/* 3. Student & Admin Role Cards */
+.ls-role-card {
+  border: 1.5px solid var(--border-strong);
+}
+
+.ls-role-admin {
+  border: 1.5px solid var(--primary);
+}
+
+/* 4. Live Tour Container & Inner Shell */
+.ls-tour-tabs {
+  border: 1.5px solid var(--border-strong);
+}
+
+.ls-tour-panel {
+  border: 1.5px solid var(--border-strong);
+  padding: 10px;
+}
+
+.lm-shell {
+  border: 1.5px solid var(--border);
+}
+
+/* 5. Certificate Band, FAQ Items & Hero Chips */
+.ls-cert-band {
+  border: 1.5px solid var(--primary);
+}
+
+.ls-faq-item {
+  border: 1.5px solid var(--border-strong);
+}
+
+.ls-faq-item.open {
+  border-color: var(--primary);
+}
+
+.ls-chip,
+.ls-course-pill {
+  border: 1.5px solid var(--border-strong);
 }
