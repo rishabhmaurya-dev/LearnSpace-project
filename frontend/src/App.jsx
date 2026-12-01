@@ -4,6 +4,7 @@ import { RouterProvider } from "react-router-dom";
 
 import { router } from "./app/router";
 import { refreshUser } from "./features/auth/authThunks";
+import Scroll from "./components/common/Scroll";
 
 function App() {
   const dispatch = useDispatch();
@@ -12,7 +13,11 @@ function App() {
     dispatch(refreshUser());
   }, [dispatch]);
 
-  return <RouterProvider router={router} />;
+  return (
+    <Scroll>
+      <RouterProvider router={router} />
+    </Scroll>
+  );
 }
 
 export default App;

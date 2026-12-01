@@ -5,6 +5,7 @@ import { toast } from "react-toastify";
 import { motion, AnimatePresence } from "framer-motion";
 
 import { CardGridSkeleton } from "../../components/AppSkeletons";
+import Scroll from "../../components/common/Scroll";
 
 import {
   fetchPublishedCourses,

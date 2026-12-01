@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { ArrowUp } from "lucide-react";
 import "./Landing.css";
 import ScrollReveal from "../animation/Scroll";
-
+import Scroll from "../components/common/Scroll";
 import { useNavigate } from "react-router-dom";
 
 import { fetchPublicCourses } from "../features/public/publicThunks";
@@ -53,14 +53,7 @@ const MODULES = [
 ];
 
 // course card visual tones (cycled across real API results)
-const COURSE_TONES = [
-  "green",
-  "teal",
-  "cyan",
-  "violet",
-  "rose",
-  "amber",
-];
+const COURSE_TONES = ["green", "teal", "cyan", "violet", "rose", "amber"];
 
 const COURSE_GLYPHS = ["📘", "🟩", "🍃", "🧩", "🚀", "🐙"];
 
@@ -78,7 +71,8 @@ const isNewCourse = (publishedAt) => {
 const formatCount = (value) => {
   const num = Number(value) || 0;
 
-  if (num >= 1000000) return `${(num / 1000000).toFixed(1).replace(/\.0$/, "")}M`;
+  if (num >= 1000000)
+    return `${(num / 1000000).toFixed(1).replace(/\.0$/, "")}M`;
   if (num >= 1000) return `${(num / 1000).toFixed(1).replace(/\.0$/, "")}k`;
 
   return String(num);
@@ -205,10 +199,7 @@ const MockLearner = () => (
         ["🤖", "AI Mentor", false],
         ["👤", "Profile", false],
       ].map(([icon, label, active]) => (
-        <div
-          key={label}
-          className={`lm-nav ${active ? "lm-nav-active" : ""}`}
-        >
+        <div key={label} className={`lm-nav ${active ? "lm-nav-active" : ""}`}>
           <span className="lm-nav-icon">{icon}</span>
           <span>{label}</span>
         </div>
@@ -267,7 +258,8 @@ const MockLearner = () => (
             {"  "}
             <span className="mk-k">const</span> [count,{" "}
             <span className="mk-f">setCount</span>] ={" "}
-            <span className="mk-f">useState</span>(<span className="mk-n">0</span>
+            <span className="mk-f">useState</span>(
+            <span className="mk-n">0</span>
             );{"\n"}
             {"\n"}
             {"  "}
@@ -279,8 +271,7 @@ const MockLearner = () => (
             {"  "}
             {"}"}, [count]);{"\n"}
             {"  "}
-            <span className="mk-k">return</span> (
-            {"\n"}
+            <span className="mk-k">return</span> ({"\n"}
             {"    "}
             <span className="mk-p">&lt;</span>
             <span className="mk-tag">button</span>
@@ -378,7 +369,9 @@ const MockAi = () => (
       <span className="lm-ai-avatar">✦</span>
       <div>
         <div className="lm-title">LearnSpace AI</div>
-        <span className="lm-ai-sub">Your interactive AI learning companion</span>
+        <span className="lm-ai-sub">
+          Your interactive AI learning companion
+        </span>
       </div>
       <span className="lm-btn-ghost">Clear Chat</span>
     </div>
@@ -490,713 +483,728 @@ const Landing = () => {
   );
 
   return (
-    <div className="ls-landing">
-      <div
-        className="ls-scroll-progress"
-        style={{ transform: `scaleX(${scrollProgress / 100})` }}
-        aria-hidden="true"
-      />
+    <Scroll>
+      <div className="ls-landing">
+        <div
+          className="ls-scroll-progress"
+          style={{ transform: `scaleX(${scrollProgress / 100})` }}
+          aria-hidden="true"
+        />
 
-      {/* navbar */}
-      <nav className="ls-navbar">
-        <div className="ls-container ls-nav-wrapper">
-          <a href="#home" className="ls-logo">
-            <img
-              src="/logo-128.jpg"
-              alt="LearnSpace"
-              width="36"
-              height="36"
-              className="ls-logo-img"
-            />
-            <span>
-              Learn<span className="ls-logo-accent">Space</span>
-            </span>
-          </a>
+        {/* navbar */}
+        <nav className="ls-navbar">
+          <div className="ls-container ls-nav-wrapper">
+            <a href="#home" className="ls-logo">
+              <img
+                src="/logo-128.jpg"
+                alt="LearnSpace"
+                width="36"
+                height="36"
+                className="ls-logo-img"
+              />
+              <span>
+                Learn<span className="ls-logo-accent">Space</span>
+              </span>
+            </a>
 
-          <ul className="ls-nav-links">
-            <li>
-              <a href="#courses">Courses</a>
-            </li>
-            <li>
-              <a href="#modules">Modules</a>
-            </li>
-            <li>
-              <a href="#flow">How It Works</a>
-            </li>
-            <li>
-              <a href="#roles">Workspaces</a>
-            </li>
-            <li>
-              <a href="#tour">Tour</a>
-            </li>
-            <li>
-              <a href="#faq">FAQ</a>
-            </li>
-          </ul>
+            <ul className="ls-nav-links">
+              <li>
+                <a href="#courses">Courses</a>
+              </li>
+              <li>
+                <a href="#modules">Modules</a>
+              </li>
+              <li>
+                <a href="#flow">How It Works</a>
+              </li>
+              <li>
+                <a href="#roles">Workspaces</a>
+              </li>
+              <li>
+                <a href="#tour">Tour</a>
+              </li>
+              <li>
+                <a href="#faq">FAQ</a>
+              </li>
+            </ul>
 
-          <div className="ls-nav-actions">
-            <button
-              className="ls-btn ls-btn-outline"
-              onClick={() => navigate("/login")}
-            >
-              Log In
-            </button>
-
-            <button
-              className="ls-btn ls-btn-primary"
-              onClick={() => navigate("/register")}
-            >
-              Get Started
-            </button>
-          </div>
-        </div>
-      </nav>
-
-      <div className="ls-main">
-        <main>
-        {/* hero */}
-        <ScrollReveal>
-          <section className="ls-hero ls-container" id="home">
-            <div className="ls-tagline-badge">
-              <span className="ls-badge-dot" />
-              Your all-in-one learning platform
-            </div>
-
-            <h1 className="ls-hero-title">
-              Learn. Practice.
-              <br />
-              <span className="ls-gradient">Prove It with Capstones.</span>
-            </h1>
-
-            <p className="ls-hero-subtitle">
-              Enroll in structured courses, work through lessons and quizzes,
-              submit a real capstone project, and walk away with a QR-verified
-              certificate — supported by your own AI mentor.
-            </p>
-
-            <div className="ls-hero-cta">
+            <div className="ls-nav-actions">
               <button
-                className="ls-btn ls-btn-primary ls-btn-hero"
-                onClick={() => navigate("/register")}
-              >
-                Start Learning Free →
-              </button>
-
-              <button
-                className="ls-btn ls-btn-outline ls-btn-hero"
+                className="ls-btn ls-btn-outline"
                 onClick={() => navigate("/login")}
               >
-                Continue as Student
+                Log In
+              </button>
+
+              <button
+                className="ls-btn ls-btn-primary"
+                onClick={() => navigate("/register")}
+              >
+                Get Started
               </button>
             </div>
-
-            <div className="ls-hero-chips">
-              <span className="ls-chip">📚 Structured lessons</span>
-              <span className="ls-chip">🧠 Quizzes & final assessment</span>
-              <span className="ls-chip">🚀 Capstone submission</span>
-              <span className="ls-chip">🛡️ QR verified certificates</span>
-              <span className="ls-chip">🤖 AI mentor</span>
-            </div>
-          </section>
-        </ScrollReveal>
-
-        {/* technology marquee */}
-        <ScrollReveal>
-          <div className="ls-marquee-wrapper">
-            <div className="ls-marquee-content">
-              {[
-                "React.js",
-                "Node.js",
-                "Express",
-                "MongoDB",
-                "Redux",
-                "BCrypt & JWT",
-                "Markdown Lessons",
-                "Structured Quizzes",
-                "Capstone Review",
-                "QR Certificates",
-                "AI Mentor",
-              ].map((item, i) => (
-                <span className="ls-marquee-item" key={`${item}-${i}`}>
-                  {item}
-                  <i>✦</i>
-                </span>
-              ))}
-            </div>
           </div>
-        </ScrollReveal>
+        </nav>
 
-        {/* featured courses */}
-        <ScrollReveal>
-          <section className="ls-section ls-container" id="courses">
-            <div className="ls-section-head">
-              <span className="ls-section-eyebrow">Featured Courses</span>
-              <h2 className="ls-section-title">
-                Pick a Course. Finish With Proof.
-              </h2>
-              <p className="ls-section-subtitle">
-                Every course ships with structured lessons, quizzes, a capstone
-                project and a QR-verified certificate — free, with lifetime access.
-              </p>
-            </div>
+        <div className="ls-main">
+          <main>
+            {/* hero */}
+            <ScrollReveal>
+              <section className="ls-hero ls-container" id="home">
+                <div className="ls-tagline-badge">
+                  <span className="ls-badge-dot" />
+                  Your all-in-one learning platform
+                </div>
 
-            {courseCategoryPills.length > 1 && (
-              <div className="ls-course-filters">
-                {courseCategoryPills.map((cat) => (
-                  <button
-                    key={cat.name}
-                    type="button"
-                    className={`ls-course-pill ${
-                      courseCategory === cat.name ||
-                      (cat.name === "All" && courseCategory === "ALL")
-                        ? "active"
-                        : ""
-                    }`}
-                    onClick={() => setCourseCategory(cat.name)}
-                  >
-                    {cat.name}
-                    <span>{cat.count}</span>
-                  </button>
-                ))}
-              </div>
-            )}
+                <h1 className="ls-hero-title">
+                  Learn. Practice.
+                  <br />
+                  <span className="ls-gradient">Prove It with Capstones.</span>
+                </h1>
 
-            {coursesLoading && courses.length === 0 && (
-              <div className="ls-courses-grid">
-                {Array.from({ length: 6 }).map((_, i) => (
-                  <div className="ls-course-card ls-course-skeleton" key={i}>
-                    <div className="ls-course-media" />
-                    <div className="ls-course-body">
-                      <div className="ls-course-topline">
-                        <span className="ls-skel-line ls-skel-short" />
-                      </div>
-                      <span className="ls-skel-line ls-skel-title" />
-                      <span className="ls-skel-line" />
-                      <span className="ls-skel-line ls-skel-mid" />
-                    </div>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            {!coursesLoading && coursesError && courses.length === 0 && (
-              <div className="ls-courses-empty">
-                <div className="ls-courses-empty-icon">⚠️</div>
-                <h3>Could not load courses</h3>
-                <p>{coursesError}</p>
-                <button
-                  className="ls-btn ls-btn-outline"
-                  onClick={() =>
-                    dispatch(
-                      fetchPublicCourses(
-                        courseCategory === "ALL"
-                          ? {}
-                          : { category: courseCategory },
-                      ),
-                    )
-                  }
-                >
-                  Try Again
-                </button>
-              </div>
-            )}
-
-            {!coursesLoading && !coursesError && courses.length === 0 && (
-              <div className="ls-courses-empty">
-                <div className="ls-courses-empty-icon">📂</div>
-                <h3>No published courses yet</h3>
-                <p>
-                  Courses appear here as soon as an admin publishes them. Create
-                  an account to get notified when the catalog goes live.
+                <p className="ls-hero-subtitle">
+                  Enroll in structured courses, work through lessons and
+                  quizzes, submit a real capstone project, and walk away with a
+                  QR-verified certificate — supported by your own AI mentor.
                 </p>
-                <button
-                  className="ls-btn ls-btn-primary"
-                  onClick={() => navigate("/register")}
-                >
-                  Create Free Account →
-                </button>
-              </div>
-            )}
 
-            {courses.length > 0 && (
-              <>
-                <div className="ls-courses-count">
-                  Showing <strong>{courses.length}</strong> of{" "}
-                  <strong>{total}</strong> published courses
-                </div>
-
-                <div className="ls-courses-grid">
-                  {courses.map((course, index) => {
-                    const tone =
-                      COURSE_TONES[index % COURSE_TONES.length];
-                    const glyph =
-                      COURSE_GLYPHS[index % COURSE_GLYPHS.length];
-                    const plural = (n, word) =>
-                      `${n} ${word}${n === 1 ? "" : "s"}`;
-                    const publishedOn = formatPublishedOn(course.publishedAt);
-
-                    const includes = [
-                      course.lessonCount > 0
-                        ? plural(course.lessonCount, "structured lesson")
-                        : null,
-                      course.quizCount > 0
-                        ? plural(course.quizCount, "final quiz question")
-                        : null,
-                      course.hasCapstone
-                        ? "Capstone project reviewed by admins"
-                        : null,
-                      "QR-verified certificate on completion",
-                    ].filter(Boolean);
-
-                    return (
-                      <ScrollReveal
-                        key={course._id}
-                        className="ls-card-reveal"
-                        delay={Math.min(index, 7) * 70}
-                      >
-                        <article
-                          className="ls-course-card"
-                          onMouseMove={trackCardPointer}
-                          onMouseLeave={resetCardPointer}
-                        >
-                          <div className={`ls-course-media ls-tone-${tone}`}>
-                            <span className="ls-course-glyph">{glyph}</span>
-
-                            {course.thumbnailUrl && (
-                              <img
-                                className="ls-course-thumb"
-                                src={course.thumbnailUrl}
-                                alt={course.title}
-                                loading="eager"
-                                fetchPriority="high"
-                                decoding="async"
-                                onError={(e) => {
-                                  e.currentTarget.style.display = "none";
-                                }}
-                              />
-                            )}
-
-                            {isNewCourse(course.publishedAt) && (
-                              <span className="ls-course-ribbon">New</span>
-                            )}
-
-                            <span className="ls-course-media-level">
-                              {formatCount(course.enrolledCount)} learners
-                            </span>
-                          </div>
-
-                          <div className="ls-course-body">
-                            <div className="ls-course-topline">
-                              <span className="ls-course-category">
-                                {course.category}
-                              </span>
-                              {publishedOn && (
-                                <span className="ls-course-updated">
-                                  {publishedOn}
-                                </span>
-                              )}
-                            </div>
-
-                            <h3 className="ls-course-title">{course.title}</h3>
-
-                            <p className="ls-course-subtitle">
-                              {course.description}
-                            </p>
-
-                            <ul className="ls-course-points">
-                              {includes.map((point) => (
-                                <li key={point}>
-                                  <span className="ls-check">✓</span>
-                                  {point}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-
-                          <div className="ls-course-footer">
-                            <div className="ls-course-price">
-                              <strong>Free</strong>
-                              <span className="ls-course-note">
-                                Lifetime access · No card needed
-                              </span>
-                            </div>
-
-                            <button
-                              className="ls-btn ls-btn-primary ls-course-cta"
-                              onClick={() => navigate("/register")}
-                            >
-                              Enroll Now <span>→</span>
-                            </button>
-                          </div>
-                        </article>
-                      </ScrollReveal>
-                    );
-                  })}
-                </div>
-
-                <div className="ls-courses-cta">
+                <div className="ls-hero-cta">
                   <button
-                    className="ls-btn ls-btn-outline ls-btn-hero"
+                    className="ls-btn ls-btn-primary ls-btn-hero"
                     onClick={() => navigate("/register")}
                   >
-                    Browse the Full Catalog →
+                    Start Learning Free →
+                  </button>
+
+                  <button
+                    className="ls-btn ls-btn-outline ls-btn-hero"
+                    onClick={() => navigate("/login")}
+                  >
+                    Continue as Student
                   </button>
                 </div>
-              </>
-            )}
-          </section>
-        </ScrollReveal>
 
-        {/* modules */}
-        <ScrollReveal>
-          <section className="ls-section ls-container" id="modules">
-            <div className="ls-section-head">
-              <span className="ls-section-eyebrow">Platform Modules</span>
-              <h2 className="ls-section-title">
-                Everything Is Built Around Real Learning
-              </h2>
-              <p className="ls-section-subtitle">
-                Every module below is a live part of the platform — from the
-                student catalog to the admin review desk.
-              </p>
-            </div>
+                <div className="ls-hero-chips">
+                  <span className="ls-chip">📚 Structured lessons</span>
+                  <span className="ls-chip">🧠 Quizzes & final assessment</span>
+                  <span className="ls-chip">🚀 Capstone submission</span>
+                  <span className="ls-chip">🛡️ QR verified certificates</span>
+                  <span className="ls-chip">🤖 AI mentor</span>
+                </div>
+              </section>
+            </ScrollReveal>
 
-            <div className="ls-modules-grid">
-              {MODULES.map((m, index) => (
-                <ScrollReveal
-                  key={m.title}
-                  className="ls-card-reveal"
-                  delay={(index % 4) * 80}
-                >
-                  <div className="ls-module-card">
-                    <div className="ls-module-icon">{m.icon}</div>
-                    <h3>{m.title}</h3>
-                    <p>{m.desc}</p>
-                  </div>
-                </ScrollReveal>
-              ))}
-            </div>
-          </section>
-        </ScrollReveal>
-
-        {/* how it works */}
-        <ScrollReveal>
-          <section className="ls-section ls-section-alt" id="flow">
-            <div className="ls-container">
-              <div className="ls-section-head">
-                <span className="ls-section-eyebrow">How It Works</span>
-                <h2 className="ls-section-title">
-                  From Sign-Up to Certified in 5 Steps
-                </h2>
-                <p className="ls-section-subtitle">
-                  A repeatable journey that takes you from your first lesson to
-                  a verified certificate.
-                </p>
+            {/* technology marquee */}
+            <ScrollReveal>
+              <div className="ls-marquee-wrapper">
+                <div className="ls-marquee-content">
+                  {[
+                    "React.js",
+                    "Node.js",
+                    "Express",
+                    "MongoDB",
+                    "Redux",
+                    "BCrypt & JWT",
+                    "Markdown Lessons",
+                    "Structured Quizzes",
+                    "Capstone Review",
+                    "QR Certificates",
+                    "AI Mentor",
+                  ].map((item, i) => (
+                    <span className="ls-marquee-item" key={`${item}-${i}`}>
+                      {item}
+                      <i>✦</i>
+                    </span>
+                  ))}
+                </div>
               </div>
+            </ScrollReveal>
 
-              <div className="ls-flow-grid">
-                {FLOW.map((step, index) => (
-                  <ScrollReveal
-                    key={step.title}
-                    className="ls-card-reveal"
-                    delay={(index % 3) * 90}
-                  >
-                    <div className="ls-flow-card">
-                      <div className="ls-step-num">{step.step}</div>
-                      <h3>{step.title}</h3>
-                      <p>{step.desc}</p>
+            {/* featured courses */}
+            <ScrollReveal>
+              <section className="ls-section ls-container" id="courses">
+                <div className="ls-section-head">
+                  <span className="ls-section-eyebrow">Featured Courses</span>
+                  <h2 className="ls-section-title">
+                    Pick a Course. Finish With Proof.
+                  </h2>
+                  <p className="ls-section-subtitle">
+                    Every course ships with structured lessons, quizzes, a
+                    capstone project and a QR-verified certificate — free, with
+                    lifetime access.
+                  </p>
+                </div>
+
+                {courseCategoryPills.length > 1 && (
+                  <div className="ls-course-filters">
+                    {courseCategoryPills.map((cat) => (
+                      <button
+                        key={cat.name}
+                        type="button"
+                        className={`ls-course-pill ${
+                          courseCategory === cat.name ||
+                          (cat.name === "All" && courseCategory === "ALL")
+                            ? "active"
+                            : ""
+                        }`}
+                        onClick={() => setCourseCategory(cat.name)}
+                      >
+                        {cat.name}
+                        <span>{cat.count}</span>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {coursesLoading && courses.length === 0 && (
+                  <div className="ls-courses-grid">
+                    {Array.from({ length: 6 }).map((_, i) => (
+                      <div
+                        className="ls-course-card ls-course-skeleton"
+                        key={i}
+                      >
+                        <div className="ls-course-media" />
+                        <div className="ls-course-body">
+                          <div className="ls-course-topline">
+                            <span className="ls-skel-line ls-skel-short" />
+                          </div>
+                          <span className="ls-skel-line ls-skel-title" />
+                          <span className="ls-skel-line" />
+                          <span className="ls-skel-line ls-skel-mid" />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {!coursesLoading && coursesError && courses.length === 0 && (
+                  <div className="ls-courses-empty">
+                    <div className="ls-courses-empty-icon">⚠️</div>
+                    <h3>Could not load courses</h3>
+                    <p>{coursesError}</p>
+                    <button
+                      className="ls-btn ls-btn-outline"
+                      onClick={() =>
+                        dispatch(
+                          fetchPublicCourses(
+                            courseCategory === "ALL"
+                              ? {}
+                              : { category: courseCategory },
+                          ),
+                        )
+                      }
+                    >
+                      Try Again
+                    </button>
+                  </div>
+                )}
+
+                {!coursesLoading && !coursesError && courses.length === 0 && (
+                  <div className="ls-courses-empty">
+                    <div className="ls-courses-empty-icon">📂</div>
+                    <h3>No published courses yet</h3>
+                    <p>
+                      Courses appear here as soon as an admin publishes them.
+                      Create an account to get notified when the catalog goes
+                      live.
+                    </p>
+                    <button
+                      className="ls-btn ls-btn-primary"
+                      onClick={() => navigate("/register")}
+                    >
+                      Create Free Account →
+                    </button>
+                  </div>
+                )}
+
+                {courses.length > 0 && (
+                  <>
+                    <div className="ls-courses-count">
+                      Showing <strong>{courses.length}</strong> of{" "}
+                      <strong>{total}</strong> published courses
                     </div>
-                  </ScrollReveal>
-                ))}
-              </div>
-            </div>
-          </section>
-        </ScrollReveal>
 
-        {/* roles / workspaces */}
-        <ScrollReveal>
-          <section className="ls-section ls-container" id="roles">
-            <div className="ls-section-head">
-              <span className="ls-section-eyebrow">Roles & Workspaces</span>
-              <h2 className="ls-section-title">
-                Two Homes, One Platform
-              </h2>
-              <p className="ls-section-subtitle">
-                Students get a learning workspace; admins get a full studio to
-                build courses, review capstones, and manage learners.
-              </p>
-            </div>
+                    <div className="ls-courses-grid">
+                      {courses.map((course, index) => {
+                        const tone = COURSE_TONES[index % COURSE_TONES.length];
+                        const glyph =
+                          COURSE_GLYPHS[index % COURSE_GLYPHS.length];
+                        const plural = (n, word) =>
+                          `${n} ${word}${n === 1 ? "" : "s"}`;
+                        const publishedOn = formatPublishedOn(
+                          course.publishedAt,
+                        );
 
-            <div className="ls-roles">
-              <div className="ls-role-card">
-                <div className="ls-role-tag">STUDENT</div>
-                <h3>Learner Workspace</h3>
-                <p>
-                  Your dashboard, courses, lessons, quizzes, capstones,
-                  certificates, leaderboard, and AI mentor — everything in one
-                  place.
-                </p>
-                <ul>
-                  {STUDENT_ITEMS.map((item) => (
-                    <li key={item}>
-                      <span className="ls-check">✓</span> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
+                        const includes = [
+                          course.lessonCount > 0
+                            ? plural(course.lessonCount, "structured lesson")
+                            : null,
+                          course.quizCount > 0
+                            ? plural(course.quizCount, "final quiz question")
+                            : null,
+                          course.hasCapstone
+                            ? "Capstone project reviewed by admins"
+                            : null,
+                          "QR-verified certificate on completion",
+                        ].filter(Boolean);
 
-              <div className="ls-role-card ls-role-admin">
-                <div className="ls-role-tag">ADMIN</div>
-                <h3>Admin Studio</h3>
-                <p>
-                  A powerful command center to publish courses, shape
-                  assessments, and keep quality high across the platform.
-                </p>
-                <ul>
-                  {ADMIN_ITEMS.map((item) => (
-                    <li key={item}>
-                      <span className="ls-check">✓</span> {item}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </section>
-        </ScrollReveal>
+                        return (
+                          <ScrollReveal
+                            key={course._id}
+                            className="ls-card-reveal"
+                            delay={Math.min(index, 7) * 70}
+                          >
+                            <article
+                              className="ls-course-card"
+                              onMouseMove={trackCardPointer}
+                              onMouseLeave={resetCardPointer}
+                            >
+                              <div
+                                className={`ls-course-media ls-tone-${tone}`}
+                              >
+                                <span className="ls-course-glyph">{glyph}</span>
 
-        {/* interactive platform tour */}
-        <ScrollReveal>
-          <section className="ls-section ls-section-alt" id="tour">
-            <div className="ls-container">
-              <div className="ls-section-head">
-                <span className="ls-section-eyebrow">Live Tour</span>
-                <h2 className="ls-section-title">See the Platform in Action</h2>
-                <p className="ls-section-subtitle">
-                  Real interfaces from the app — switch between the learner
-                  workspace, the admin studio, and the AI mentor.
-                </p>
-              </div>
+                                {course.thumbnailUrl && (
+                                  <img
+                                    className="ls-course-thumb"
+                                    src={course.thumbnailUrl}
+                                    alt={course.title}
+                                    loading="eager"
+                                    fetchPriority="high"
+                                    decoding="async"
+                                    onError={(e) => {
+                                      e.currentTarget.style.display = "none";
+                                    }}
+                                  />
+                                )}
 
-              <div className="ls-tour">
-                <div className="ls-tour-tabs">
-                  <button
-                    className={`ls-tour-tab ${
-                      tourTab === "learner" ? "active" : ""
-                    }`}
-                    onClick={() => setTourTab("learner")}
-                  >
-                    🎓 Learner Workspace
-                  </button>
-                  <button
-                    className={`ls-tour-tab ${
-                      tourTab === "studio" ? "active" : ""
-                    }`}
-                    onClick={() => setTourTab("studio")}
-                  >
-                    🛠️ Admin Studio
-                  </button>
-                  <button
-                    className={`ls-tour-tab ${
-                      tourTab === "ai" ? "active" : ""
-                    }`}
-                    onClick={() => setTourTab("ai")}
-                  >
-                    🤖 AI Mentor
-                  </button>
+                                {isNewCourse(course.publishedAt) && (
+                                  <span className="ls-course-ribbon">New</span>
+                                )}
+
+                                <span className="ls-course-media-level">
+                                  {formatCount(course.enrolledCount)} learners
+                                </span>
+                              </div>
+
+                              <div className="ls-course-body">
+                                <div className="ls-course-topline">
+                                  <span className="ls-course-category">
+                                    {course.category}
+                                  </span>
+                                  {publishedOn && (
+                                    <span className="ls-course-updated">
+                                      {publishedOn}
+                                    </span>
+                                  )}
+                                </div>
+
+                                <h3 className="ls-course-title">
+                                  {course.title}
+                                </h3>
+
+                                <p className="ls-course-subtitle">
+                                  {course.description}
+                                </p>
+
+                                <ul className="ls-course-points">
+                                  {includes.map((point) => (
+                                    <li key={point}>
+                                      <span className="ls-check">✓</span>
+                                      {point}
+                                    </li>
+                                  ))}
+                                </ul>
+                              </div>
+
+                              <div className="ls-course-footer">
+                                <div className="ls-course-price">
+                                  <strong>Free</strong>
+                                  <span className="ls-course-note">
+                                    Lifetime access · No card needed
+                                  </span>
+                                </div>
+
+                                <button
+                                  className="ls-btn ls-btn-primary ls-course-cta"
+                                  onClick={() => navigate("/register")}
+                                >
+                                  Enroll Now <span>→</span>
+                                </button>
+                              </div>
+                            </article>
+                          </ScrollReveal>
+                        );
+                      })}
+                    </div>
+
+                    <div className="ls-courses-cta">
+                      <button
+                        className="ls-btn ls-btn-outline ls-btn-hero"
+                        onClick={() => navigate("/register")}
+                      >
+                        Browse the Full Catalog →
+                      </button>
+                    </div>
+                  </>
+                )}
+              </section>
+            </ScrollReveal>
+
+            {/* modules */}
+            <ScrollReveal>
+              <section className="ls-section ls-container" id="modules">
+                <div className="ls-section-head">
+                  <span className="ls-section-eyebrow">Platform Modules</span>
+                  <h2 className="ls-section-title">
+                    Everything Is Built Around Real Learning
+                  </h2>
+                  <p className="ls-section-subtitle">
+                    Every module below is a live part of the platform — from the
+                    student catalog to the admin review desk.
+                  </p>
                 </div>
 
-                <div className="ls-tour-panel">
-                  {tourTab === "learner" && <MockLearner />}
-                  {tourTab === "studio" && <MockStudio />}
-                  {tourTab === "ai" && <MockAi />}
+                <div className="ls-modules-grid">
+                  {MODULES.map((m, index) => (
+                    <ScrollReveal
+                      key={m.title}
+                      className="ls-card-reveal"
+                      delay={(index % 4) * 80}
+                    >
+                      <div className="ls-module-card">
+                        <div className="ls-module-icon">{m.icon}</div>
+                        <h3>{m.title}</h3>
+                        <p>{m.desc}</p>
+                      </div>
+                    </ScrollReveal>
+                  ))}
                 </div>
-              </div>
-            </div>
-          </section>
-        </ScrollReveal>
+              </section>
+            </ScrollReveal>
 
-        {/* certificate band */}
-        <ScrollReveal>
-          <section className="ls-container">
-            <div className="ls-cert-band">
-              <div className="ls-cert-icon">🛡️</div>
-              <div>
-                <h2>QR-Verified Certificates You Can Actually Prove</h2>
-                <p>
-                  Pass the lessons, quizzes, and capstone of any course and a
-                  certificate lands in your profile — every PDF carries a QR
-                  code anyone can scan to verify it instantly.
-                </p>
-              </div>
-              <button
-                className="ls-btn ls-btn-primary ls-btn-hero"
-                onClick={() => navigate("/register")}
-              >
-                Claim Yours →
-              </button>
-            </div>
-          </section>
-        </ScrollReveal>
+            {/* how it works */}
+            <ScrollReveal>
+              <section className="ls-section ls-section-alt" id="flow">
+                <div className="ls-container">
+                  <div className="ls-section-head">
+                    <span className="ls-section-eyebrow">How It Works</span>
+                    <h2 className="ls-section-title">
+                      From Sign-Up to Certified in 5 Steps
+                    </h2>
+                    <p className="ls-section-subtitle">
+                      A repeatable journey that takes you from your first lesson
+                      to a verified certificate.
+                    </p>
+                  </div>
 
-        {/* faq */}
-        <ScrollReveal>
-          <section className="ls-section ls-container" id="faq">
-            <div className="ls-section-head">
-              <span className="ls-section-eyebrow">FAQ</span>
-              <h2 className="ls-section-title">
-                Frequently Asked Questions
-              </h2>
-            </div>
-
-            <div className="ls-faq">
-              {FAQS.map((item, i) => (
-                <div
-                  className={`ls-faq-item ${openFaq === i ? "open" : ""}`}
-                  key={item.q}
-                >
-                  <button
-                    className="ls-faq-question"
-                    onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
-                  >
-                    {item.q}
-                    <span className="ls-faq-icon">+</span>
-                  </button>
-                  <div className="ls-faq-answer">
-                    <p>{item.a}</p>
+                  <div className="ls-flow-grid">
+                    {FLOW.map((step, index) => (
+                      <ScrollReveal
+                        key={step.title}
+                        className="ls-card-reveal"
+                        delay={(index % 3) * 90}
+                      >
+                        <div className="ls-flow-card">
+                          <div className="ls-step-num">{step.step}</div>
+                          <h3>{step.title}</h3>
+                          <p>{step.desc}</p>
+                        </div>
+                      </ScrollReveal>
+                    ))}
                   </div>
                 </div>
-              ))}
-            </div>
-          </section>
-        </ScrollReveal>
+              </section>
+            </ScrollReveal>
 
-        {/* cta banner */}
+            {/* roles / workspaces */}
+            <ScrollReveal>
+              <section className="ls-section ls-container" id="roles">
+                <div className="ls-section-head">
+                  <span className="ls-section-eyebrow">Roles & Workspaces</span>
+                  <h2 className="ls-section-title">Two Homes, One Platform</h2>
+                  <p className="ls-section-subtitle">
+                    Students get a learning workspace; admins get a full studio
+                    to build courses, review capstones, and manage learners.
+                  </p>
+                </div>
+
+                <div className="ls-roles">
+                  <div className="ls-role-card">
+                    <div className="ls-role-tag">STUDENT</div>
+                    <h3>Learner Workspace</h3>
+                    <p>
+                      Your dashboard, courses, lessons, quizzes, capstones,
+                      certificates, leaderboard, and AI mentor — everything in
+                      one place.
+                    </p>
+                    <ul>
+                      {STUDENT_ITEMS.map((item) => (
+                        <li key={item}>
+                          <span className="ls-check">✓</span> {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <div className="ls-role-card ls-role-admin">
+                    <div className="ls-role-tag">ADMIN</div>
+                    <h3>Admin Studio</h3>
+                    <p>
+                      A powerful command center to publish courses, shape
+                      assessments, and keep quality high across the platform.
+                    </p>
+                    <ul>
+                      {ADMIN_ITEMS.map((item) => (
+                        <li key={item}>
+                          <span className="ls-check">✓</span> {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </section>
+            </ScrollReveal>
+
+            {/* interactive platform tour */}
+            <ScrollReveal>
+              <section className="ls-section ls-section-alt" id="tour">
+                <div className="ls-container">
+                  <div className="ls-section-head">
+                    <span className="ls-section-eyebrow">Live Tour</span>
+                    <h2 className="ls-section-title">
+                      See the Platform in Action
+                    </h2>
+                    <p className="ls-section-subtitle">
+                      Real interfaces from the app — switch between the learner
+                      workspace, the admin studio, and the AI mentor.
+                    </p>
+                  </div>
+
+                  <div className="ls-tour">
+                    <div className="ls-tour-tabs">
+                      <button
+                        className={`ls-tour-tab ${
+                          tourTab === "learner" ? "active" : ""
+                        }`}
+                        onClick={() => setTourTab("learner")}
+                      >
+                        🎓 Learner Workspace
+                      </button>
+                      <button
+                        className={`ls-tour-tab ${
+                          tourTab === "studio" ? "active" : ""
+                        }`}
+                        onClick={() => setTourTab("studio")}
+                      >
+                        🛠️ Admin Studio
+                      </button>
+                      <button
+                        className={`ls-tour-tab ${
+                          tourTab === "ai" ? "active" : ""
+                        }`}
+                        onClick={() => setTourTab("ai")}
+                      >
+                        🤖 AI Mentor
+                      </button>
+                    </div>
+
+                    <div className="ls-tour-panel">
+                      {tourTab === "learner" && <MockLearner />}
+                      {tourTab === "studio" && <MockStudio />}
+                      {tourTab === "ai" && <MockAi />}
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </ScrollReveal>
+
+            {/* certificate band */}
+            <ScrollReveal>
+              <section className="ls-container">
+                <div className="ls-cert-band">
+                  <div className="ls-cert-icon">🛡️</div>
+                  <div>
+                    <h2>QR-Verified Certificates You Can Actually Prove</h2>
+                    <p>
+                      Pass the lessons, quizzes, and capstone of any course and
+                      a certificate lands in your profile — every PDF carries a
+                      QR code anyone can scan to verify it instantly.
+                    </p>
+                  </div>
+                  <button
+                    className="ls-btn ls-btn-primary ls-btn-hero"
+                    onClick={() => navigate("/register")}
+                  >
+                    Claim Yours →
+                  </button>
+                </div>
+              </section>
+            </ScrollReveal>
+
+            {/* faq */}
+            <ScrollReveal>
+              <section className="ls-section ls-container" id="faq">
+                <div className="ls-section-head">
+                  <span className="ls-section-eyebrow">FAQ</span>
+                  <h2 className="ls-section-title">
+                    Frequently Asked Questions
+                  </h2>
+                </div>
+
+                <div className="ls-faq">
+                  {FAQS.map((item, i) => (
+                    <div
+                      className={`ls-faq-item ${openFaq === i ? "open" : ""}`}
+                      key={item.q}
+                    >
+                      <button
+                        className="ls-faq-question"
+                        onClick={() => setOpenFaq(openFaq === i ? -1 : i)}
+                      >
+                        {item.q}
+                        <span className="ls-faq-icon">+</span>
+                      </button>
+                      <div className="ls-faq-answer">
+                        <p>{item.a}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </section>
+            </ScrollReveal>
+
+            {/* cta banner */}
+            <ScrollReveal>
+              <section className="ls-container">
+                <div className="ls-cta-banner">
+                  <div>
+                    <span className="ls-cta-badge">
+                      Start Your Learning Journey
+                    </span>
+                    <h2>
+                      Ready to Build Your
+                      <br />
+                      Next Skill?
+                    </h2>
+                    <p>
+                      Join LearnSpace — enroll in a course, finish your
+                      capstone, and earn a certificate you can verify anywhere.
+                    </p>
+                  </div>
+
+                  <button
+                    className="ls-btn ls-btn-primary ls-btn-hero"
+                    onClick={() => navigate("/register")}
+                  >
+                    Get Started Free →
+                  </button>
+                </div>
+              </section>
+            </ScrollReveal>
+          </main>
+        </div>
+
+        {/* footer */}
         <ScrollReveal>
-          <section className="ls-container">
-            <div className="ls-cta-banner">
-              <div>
-                <span className="ls-cta-badge">Start Your Learning Journey</span>
-                <h2>
-                  Ready to Build Your
-                  <br />
-                  Next Skill?
-                </h2>
-                <p>
-                  Join LearnSpace — enroll in a course, finish your capstone,
-                  and earn a certificate you can verify anywhere.
-                </p>
+          <footer className="ls-footer">
+            <div className="ls-container">
+              <div className="ls-footer-grid">
+                <div className="ls-footer-col">
+                  <a href="#home" className="ls-logo ls-footer-logo">
+                    <img
+                      src="/logo-128.jpg"
+                      alt="LearnSpace"
+                      width="36"
+                      height="36"
+                      className="ls-logo-img"
+                    />
+                    <span>
+                      Learn<span className="ls-logo-accent">Space</span>
+                    </span>
+                  </a>
+
+                  <p className="ls-footer-desc">
+                    A complete learning platform — structured lessons, quizzes,
+                    capstone projects, QR-verified certificates, and an AI
+                    mentor.
+                  </p>
+                </div>
+
+                <div className="ls-footer-col">
+                  <h2 className="ls-footer-title">Learn</h2>
+                  <ul>
+                    <li>
+                      <a href="#modules">Course Catalog</a>
+                    </li>
+                    <li>
+                      <a href="#modules">Lessons & Quizzes</a>
+                    </li>
+                    <li>
+                      <a href="#modules">Capstone Projects</a>
+                    </li>
+                    <li>
+                      <a href="#modules">Certificates</a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="ls-footer-col">
+                  <h2 className="ls-footer-title">Platform</h2>
+                  <ul>
+                    <li>
+                      <a href="#flow">How It Works</a>
+                    </li>
+                    <li>
+                      <a href="#roles">Student Workspace</a>
+                    </li>
+                    <li>
+                      <a href="#roles">Admin Studio</a>
+                    </li>
+                    <li>
+                      <a href="#tour">Platform Tour</a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div className="ls-footer-col">
+                  <h2 className="ls-footer-title">Support</h2>
+                  <ul>
+                    <li>
+                      <a href="#faq">FAQ</a>
+                    </li>
+                    <li>
+                      <a href="/login">Student Login</a>
+                    </li>
+                    <li>
+                      <a href="/register">Create Account</a>
+                    </li>
+                    <li>
+                      <a href="/login">Admin Login</a>
+                    </li>
+                  </ul>
+                </div>
               </div>
 
-              <button
-                className="ls-btn ls-btn-primary ls-btn-hero"
-                onClick={() => navigate("/register")}
-              >
-                Get Started Free →
-              </button>
+              <div className="ls-copyright">
+                © {new Date().getFullYear()} LearnSpace Learning Platform. All
+                rights reserved.
+              </div>
             </div>
-          </section>
+          </footer>
         </ScrollReveal>
-        </main>
+
+        <button
+          type="button"
+          className={`ls-back-top ${showBackToTop ? "is-visible" : ""}`}
+          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          aria-label="Back to top"
+          title="Back to top"
+        >
+          <ArrowUp size={18} strokeWidth={2.4} />
+        </button>
       </div>
-
-      {/* footer */}
-      <ScrollReveal>
-        <footer className="ls-footer">
-          <div className="ls-container">
-            <div className="ls-footer-grid">
-              <div className="ls-footer-col">
-                <a href="#home" className="ls-logo ls-footer-logo">
-                  <img
-              src="/logo-128.jpg"
-              alt="LearnSpace"
-              width="36"
-              height="36"
-              className="ls-logo-img"
-            />
-                  <span>
-                    Learn<span className="ls-logo-accent">Space</span>
-                  </span>
-                </a>
-
-                <p className="ls-footer-desc">
-                  A complete learning platform — structured lessons, quizzes,
-                  capstone projects, QR-verified certificates, and an AI mentor.
-                </p>
-              </div>
-
-              <div className="ls-footer-col">
-                <h2 className="ls-footer-title">Learn</h2>
-                <ul>
-                  <li>
-                    <a href="#modules">Course Catalog</a>
-                  </li>
-                  <li>
-                    <a href="#modules">Lessons & Quizzes</a>
-                  </li>
-                  <li>
-                    <a href="#modules">Capstone Projects</a>
-                  </li>
-                  <li>
-                    <a href="#modules">Certificates</a>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="ls-footer-col">
-                <h2 className="ls-footer-title">Platform</h2>
-                <ul>
-                  <li>
-                    <a href="#flow">How It Works</a>
-                  </li>
-                  <li>
-                    <a href="#roles">Student Workspace</a>
-                  </li>
-                  <li>
-                    <a href="#roles">Admin Studio</a>
-                  </li>
-                  <li>
-                    <a href="#tour">Platform Tour</a>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="ls-footer-col">
-                <h2 className="ls-footer-title">Support</h2>
-                <ul>
-                  <li>
-                    <a href="#faq">FAQ</a>
-                  </li>
-                  <li>
-                    <a href="/login">Student Login</a>
-                  </li>
-                  <li>
-                    <a href="/register">Create Account</a>
-                  </li>
-                  <li>
-                    <a href="/login">Admin Login</a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-
-            <div className="ls-copyright">
-              © {new Date().getFullYear()} LearnSpace Learning Platform. All rights
-              reserved.
-            </div>
-          </div>
-        </footer>
-      </ScrollReveal>
-
-      <button
-        type="button"
-        className={`ls-back-top ${showBackToTop ? "is-visible" : ""}`}
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-        aria-label="Back to top"
-        title="Back to top"
-      >
-        <ArrowUp size={18} strokeWidth={2.4} />
-      </button>
-    </div>
+    </Scroll>
   );
 };
 

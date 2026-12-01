@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import Scroll from "../../../components/common/Scroll";
 import { Link } from "react-router-dom";
 import {
   Activity,
@@ -275,266 +276,277 @@ const AdminDashboard = () => {
   ];
 
   return (
-    <div className={styles.container}>
-      {/* page header */}
-      <header className={styles.pageHead}>
-        <div className={styles.pageHeadText}>
-          <nav className={styles.breadcrumb}>
-            <span>Admin</span>
-            <ChevronRight size={13} strokeWidth={2.2} />
-            <strong>Dashboard</strong>
-          </nav>
+    <Scroll>
+      <div className={styles.container}>
+        {/* page header */}
+        <header className={styles.pageHead}>
+          <div className={styles.pageHeadText}>
+            <nav className={styles.breadcrumb}>
+              <span>Admin</span>
+              <ChevronRight size={13} strokeWidth={2.2} />
+              <strong>Dashboard</strong>
+            </nav>
 
-          <h1>
-            {getGreeting()}, {adminFirstName}
-          </h1>
-          <p>
-            Monitor learner growth, course health and pending reviews across
-            your SkillForge platform.
+            <h1>
+              {getGreeting()}, {adminFirstName}
+            </h1>
+            <p>
+              Monitor learner growth, course health and pending reviews across
+              your SkillForge platform.
+            </p>
+          </div>
+
+          <div className={styles.headActions}>
+            <div className={styles.dateChip}>
+              <CalendarDays size={15} strokeWidth={2} />
+              <div>
+                <strong>{dateLabel}</strong>
+                <small>{timeLabel}</small>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className={styles.btnGhost}
+              onClick={refreshAll}
+              disabled={refreshing}
+            >
+              <RefreshCw
+                size={15}
+                strokeWidth={2.2}
+                className={refreshing ? styles.spin : undefined}
+              />
+              {refreshing ? "Refreshing" : "Refresh"}
+            </button>
+          </div>
+        </header>
+
+        {lastUpdated && (
+          <p className={styles.lastUpdated}>
+            Last synced {timeAgo(lastUpdated)}
           </p>
-        </div>
+        )}
 
-        <div className={styles.headActions}>
-          <div className={styles.dateChip}>
-            <CalendarDays size={15} strokeWidth={2} />
-            <div>
-              <strong>{dateLabel}</strong>
-              <small>{timeLabel}</small>
+        {/* key metrics */}
+        <section className={styles.statGrid}>
+          {statCards.map((card) => (
+            <StatCard
+              key={card.label}
+              label={card.label}
+              value={card.value}
+              icon={card.icon}
+              tone={card.tone}
+            />
+          ))}
+        </section>
+
+        {/* quick actions */}
+        <section className={styles.actionGrid}>
+          {quickActions.map((action) => (
+            <QuickAction key={action.title} {...action} />
+          ))}
+        </section>
+
+        {/* charts */}
+        <section className={styles.chartsGrid}>
+          <StatisticsChart />
+          <CategoryDonut />
+        </section>
+
+        {/* course health + capstone reviews */}
+        <section className={styles.splitGrid}>
+          <StatusPanel
+            title="Course Health"
+            subtitle="Publishing status of your catalog"
+            icon={BookOpen}
+            to="/admin/courses"
+            rows={[
+              {
+                label: "Published",
+                value: statistics?.courses?.active,
+                type: "published",
+              },
+              {
+                label: "Drafts",
+                value: statistics?.courses?.draft,
+                type: "draft",
+              },
+            ]}
+            progress={{
+              percent: coursePublishProgress,
+              label: `${coursePublishProgress}% of catalog published`,
+            }}
+          />
+
+          <StatusPanel
+            title="Capstone Reviews"
+            subtitle="Submission decisions so far"
+            icon={Target}
+            to="/admin/capstones"
+            rows={[
+              {
+                label: "Pending",
+                value: statistics?.capstones?.pending,
+                type: "pending",
+              },
+              {
+                label: "Approved",
+                value: statistics?.capstones?.approved,
+                type: "approved",
+              },
+              {
+                label: "Rejected",
+                value: statistics?.capstones?.rejected,
+                type: "rejected",
+              },
+            ]}
+            progress={{
+              percent: capstoneApprovalProgress,
+              label: `${capstoneApprovalProgress}% approval rate`,
+            }}
+          />
+        </section>
+
+        {/* pending capstones + recent activity */}
+        <section className={styles.splitGrid}>
+          <div className={styles.panel}>
+            <div className={styles.panelHead}>
+              <div>
+                <h2>Pending Capstones</h2>
+                <p>Submissions waiting for your decision</p>
+              </div>
+              <span className={styles.countBadge}>
+                {pendingCapstones.length}
+              </span>
+            </div>
+
+            {pendingCapstones.length === 0 ? (
+              <div className={styles.emptyState}>
+                <CircleCheck size={26} strokeWidth={1.6} />
+                <strong>Nothing to review</strong>
+                <p>All capstone submissions have been handled.</p>
+              </div>
+            ) : (
+              <ul className={styles.itemList}>
+                {pendingCapstones.slice(0, 3).map((submission) => (
+                  <li className={styles.itemRow} key={submission._id}>
+                    <span className={styles.rowAvatar}>
+                      {submission.studentId?.name?.charAt(0)?.toUpperCase() ||
+                        "S"}
+                    </span>
+
+                    <div className={styles.rowBody}>
+                      <strong>
+                        {submission.studentId?.name || "Unknown Student"}
+                      </strong>
+                      <small>
+                        {submission.courseId?.title || "Course unavailable"}
+                      </small>
+                    </div>
+
+                    <Link
+                      to="/admin/capstones?status=PENDING"
+                      className={styles.btnMini}
+                    >
+                      Review
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className={styles.panelFooter}>
+              <Link
+                to="/admin/capstones?status=PENDING"
+                className={styles.panelLink}
+              >
+                View All
+                <ChevronRight size={15} strokeWidth={2.2} />
+              </Link>
             </div>
           </div>
 
-          <button
-            type="button"
-            className={styles.btnGhost}
-            onClick={refreshAll}
-            disabled={refreshing}
-          >
-            <RefreshCw
-              size={15}
-              strokeWidth={2.2}
-              className={refreshing ? styles.spin : undefined}
-            />
-            {refreshing ? "Refreshing" : "Refresh"}
-          </button>
-        </div>
-      </header>
+          <div className={styles.panel}>
+            <div className={styles.panelHead}>
+              <div>
+                <h2>Recent Activity</h2>
+                <p>Latest events across the platform</p>
+              </div>
+            </div>
 
-      {lastUpdated && (
-        <p className={styles.lastUpdated}>Last synced {timeAgo(lastUpdated)}</p>
-      )}
+            {activity.length === 0 ? (
+              <div className={styles.emptyState}>
+                <Activity size={26} strokeWidth={1.6} />
+                <strong>No recent activity</strong>
+                <p>Platform events will appear here as they happen.</p>
+              </div>
+            ) : (
+              <ul className={styles.itemList}>
+                {activity.slice(0, 6).map((item) => {
+                  const meta =
+                    ACTIVITY_META[item.type] || ACTIVITY_META.COURSE_CREATED;
+                  const Icon = meta.icon;
 
-      {/* key metrics */}
-      <section className={styles.statGrid}>
-        {statCards.map((card) => (
-          <StatCard
-            key={card.label}
-            label={card.label}
-            value={card.value}
-            icon={card.icon}
-            tone={card.tone}
-          />
-        ))}
-      </section>
+                  return (
+                    <li className={styles.itemRow} key={item._id}>
+                      <span
+                        className={`${styles.rowIcon} ${styles[`tone_${meta.tone}`]}`}
+                      >
+                        <Icon size={15} strokeWidth={2} />
+                      </span>
 
-      {/* quick actions */}
-      <section className={styles.actionGrid}>
-        {quickActions.map((action) => (
-          <QuickAction key={action.title} {...action} />
-        ))}
-      </section>
+                      <div className={styles.rowBody}>
+                        <strong title={item.title}>{item.title}</strong>
+                        <small title={item.subtitle}>
+                          {meta.label}
+                          {item.subtitle ? ` · ${item.subtitle}` : ""}
+                        </small>
+                      </div>
 
-      {/* charts */}
-      <section className={styles.chartsGrid}>
-        <StatisticsChart />
-        <CategoryDonut />
-      </section>
+                      <span className={styles.rowTime}>
+                        {timeAgo(item.date)}
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        </section>
 
-      {/* course health + capstone reviews */}
-      <section className={styles.splitGrid}>
-        <StatusPanel
-          title="Course Health"
-          subtitle="Publishing status of your catalog"
-          icon={BookOpen}
-          to="/admin/courses"
-          rows={[
-            {
-              label: "Published",
-              value: statistics?.courses?.active,
-              type: "published",
-            },
-            {
-              label: "Drafts",
-              value: statistics?.courses?.draft,
-              type: "draft",
-            },
-          ]}
-          progress={{
-            percent: coursePublishProgress,
-            label: `${coursePublishProgress}% of catalog published`,
-          }}
-        />
-
-        <StatusPanel
-          title="Capstone Reviews"
-          subtitle="Submission decisions so far"
-          icon={Target}
-          to="/admin/capstones"
-          rows={[
-            {
-              label: "Pending",
-              value: statistics?.capstones?.pending,
-              type: "pending",
-            },
-            {
-              label: "Approved",
-              value: statistics?.capstones?.approved,
-              type: "approved",
-            },
-            {
-              label: "Rejected",
-              value: statistics?.capstones?.rejected,
-              type: "rejected",
-            },
-          ]}
-          progress={{
-            percent: capstoneApprovalProgress,
-            label: `${capstoneApprovalProgress}% approval rate`,
-          }}
-        />
-      </section>
-
-      {/* pending capstones + recent activity */}
-      <section className={styles.splitGrid}>
-        <div className={styles.panel}>
+        {/* top students */}
+        <section className={styles.panel}>
           <div className={styles.panelHead}>
             <div>
-              <h2>Pending Capstones</h2>
-              <p>Submissions waiting for your decision</p>
+              <h2>Top Students</h2>
+              <p>Highest reputation on the leaderboard</p>
             </div>
-            <span className={styles.countBadge}>{pendingCapstones.length}</span>
-          </div>
-
-          {pendingCapstones.length === 0 ? (
-            <div className={styles.emptyState}>
-              <CircleCheck size={26} strokeWidth={1.6} />
-              <strong>Nothing to review</strong>
-              <p>All capstone submissions have been handled.</p>
-            </div>
-          ) : (
-            <ul className={styles.itemList}>
-              {pendingCapstones.slice(0, 3).map((submission) => (
-                <li className={styles.itemRow} key={submission._id}>
-                  <span className={styles.rowAvatar}>
-                    {submission.studentId?.name?.charAt(0)?.toUpperCase() ||
-                      "S"}
-                  </span>
-
-                  <div className={styles.rowBody}>
-                    <strong>
-                      {submission.studentId?.name || "Unknown Student"}
-                    </strong>
-                    <small>
-                      {submission.courseId?.title || "Course unavailable"}
-                    </small>
-                  </div>
-
-                  <Link
-                    to="/admin/capstones?status=PENDING"
-                    className={styles.btnMini}
-                  >
-                    Review
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          <div className={styles.panelFooter}>
-            <Link to="/admin/capstones?status=PENDING" className={styles.panelLink}>
+            <Link to="/admin/students/leaderboard" className={styles.panelLink}>
               View All
               <ChevronRight size={15} strokeWidth={2.2} />
             </Link>
           </div>
-        </div>
 
-        <div className={styles.panel}>
-          <div className={styles.panelHead}>
-            <div>
-              <h2>Recent Activity</h2>
-              <p>Latest events across the platform</p>
-            </div>
-          </div>
-
-          {activity.length === 0 ? (
+          {leaderboard.length === 0 ? (
             <div className={styles.emptyState}>
-              <Activity size={26} strokeWidth={1.6} />
-              <strong>No recent activity</strong>
-              <p>Platform events will appear here as they happen.</p>
+              <Trophy size={26} strokeWidth={1.6} />
+              <strong>No students yet</strong>
+              <p>The leaderboard will fill up once learners start enrolling.</p>
             </div>
           ) : (
-            <ul className={styles.itemList}>
-              {activity.slice(0, 6).map((item) => {
-                const meta =
-                  ACTIVITY_META[item.type] || ACTIVITY_META.COURSE_CREATED;
-                const Icon = meta.icon;
-
-                return (
-                  <li className={styles.itemRow} key={item._id}>
-                    <span
-                      className={`${styles.rowIcon} ${styles[`tone_${meta.tone}`]}`}
-                    >
-                      <Icon size={15} strokeWidth={2} />
-                    </span>
-
-                    <div className={styles.rowBody}>
-                      <strong title={item.title}>{item.title}</strong>
-                      <small title={item.subtitle}>
-                        {meta.label}
-                        {item.subtitle ? ` · ${item.subtitle}` : ""}
-                      </small>
-                    </div>
-
-                    <span className={styles.rowTime}>{timeAgo(item.date)}</span>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className={styles.rankGrid}>
+              {leaderboard.map((student) => (
+                <StudentRow
+                  key={student._id}
+                  student={student}
+                  profilePath={`/admin/students/${student.studentId || student._id}`}
+                />
+              ))}
+            </div>
           )}
-        </div>
-      </section>
-
-      {/* top students */}
-      <section className={styles.panel}>
-        <div className={styles.panelHead}>
-          <div>
-            <h2>Top Students</h2>
-            <p>Highest reputation on the leaderboard</p>
-          </div>
-          <Link to="/admin/students/leaderboard" className={styles.panelLink}>
-            View All
-            <ChevronRight size={15} strokeWidth={2.2} />
-          </Link>
-        </div>
-
-        {leaderboard.length === 0 ? (
-          <div className={styles.emptyState}>
-            <Trophy size={26} strokeWidth={1.6} />
-            <strong>No students yet</strong>
-            <p>The leaderboard will fill up once learners start enrolling.</p>
-          </div>
-        ) : (
-          <div className={styles.rankGrid}>
-            {leaderboard.map((student) => (
-              <StudentRow
-                key={student._id}
-                student={student}
-                profilePath={`/admin/students/${student.studentId || student._id}`}
-              />
-            ))}
-          </div>
-        )}
-      </section>
-    </div>
+        </section>
+      </div>
+    </Scroll>
   );
 };
 
@@ -578,11 +590,7 @@ const StatusPanel = ({ title, subtitle, icon: Icon, to, rows, progress }) => (
         <h2>{title}</h2>
         <p>{subtitle}</p>
       </div>
-      <Link
-        to={to}
-        className={styles.iconLink}
-        aria-label={`Open ${title}`}
-      >
+      <Link to={to} className={styles.iconLink} aria-label={`Open ${title}`}>
         <Icon size={16} strokeWidth={2} />
       </Link>
     </div>

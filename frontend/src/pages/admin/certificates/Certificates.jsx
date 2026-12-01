@@ -18,6 +18,7 @@ import {
 import styles from "./certificates.module.css";
 import { GradualSpacing } from "../../../animation/Text";
 
+import Scroll from "../../../components/common/Scroll";
 const Certificates = () => {
   const dispatch = useDispatch();
 
@@ -138,213 +139,213 @@ const Certificates = () => {
   };
 
   return (
-    <div className={styles.container}>
-      {/* hero header (static) */}
+    <Scroll>
+      <div className={styles.container}>
+        {/* hero header (static) */}
 
-      <section className={styles.hero}>
-        <div className={styles.heroContent}>
-          <span className={styles.eyebrow}>CERTIFICATE MANAGEMENT</span>
+        <section className={styles.hero}>
+          <div className={styles.heroContent}>
+            <span className={styles.eyebrow}>CERTIFICATE MANAGEMENT</span>
 
-          <h1 className={styles.heroTitle}>
-            <GradualSpacing text="Course Certificates" />
-          </h1>
+            <h1 className={styles.heroTitle}>
+              <GradualSpacing text="Course Certificates" />
+            </h1>
 
-          <p className={styles.heroSubtitle}>
-            All course completion certificates issued to students — review,
-            preview, and manage every credential from one place.
-          </p>
-        </div>
+            <p className={styles.heroSubtitle}>
+              All course completion certificates issued to students — review,
+              preview, and manage every credential from one place.
+            </p>
+          </div>
 
-        <div className={styles.heroStats}>
-          <div className={styles.heroStat}>
-            <span className={styles.statIcon}>🏅</span>
-            <div className={styles.statMeta}>
-              <strong>{certificates.length}</strong>
-              <span>Total Issued</span>
+          <div className={styles.heroStats}>
+            <div className={styles.heroStat}>
+              <span className={styles.statIcon}>🏅</span>
+              <div className={styles.statMeta}>
+                <strong>{certificates.length}</strong>
+                <span>Total Issued</span>
+              </div>
+            </div>
+
+            <div className={styles.heroStat}>
+              <span className={styles.statIcon}>🎓</span>
+              <div className={styles.statMeta}>
+                <strong>{uniqueStudents}</strong>
+                <span>Students</span>
+              </div>
+            </div>
+
+            <div className={styles.heroStat}>
+              <span className={`${styles.statIcon} ${styles.statIconVerified}`}>
+                ✓
+              </span>
+              <div className={styles.statMeta}>
+                <strong>{pdfsReady}</strong>
+                <span>PDFs Ready</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* how it works (static) */}
+
+        <section className={styles.howItWorks}>
+          <div className={styles.step}>
+            <span className={styles.stepIcon}>📝</span>
+            <div className={styles.stepText}>
+              <strong>Approve the Capstone</strong>
+              <p>
+                Certificate issuance starts the moment a capstone submission is
+                approved by an admin.
+              </p>
             </div>
           </div>
 
-          <div className={styles.heroStat}>
-            <span className={styles.statIcon}>🎓</span>
-            <div className={styles.statMeta}>
-              <strong>{uniqueStudents}</strong>
-              <span>Students</span>
+          <div className={styles.step}>
+            <span className={styles.stepIcon}>📜</span>
+            <div className={styles.stepText}>
+              <strong>Generate the Credential</strong>
+              <p>
+                An official PDF with a unique credential code is created
+                instantly from the platform template.
+              </p>
             </div>
           </div>
 
-          <div className={styles.heroStat}>
-            <span
-              className={`${styles.statIcon} ${styles.statIconVerified}`}
+          <div className={styles.step}>
+            <span className={styles.stepIcon}>🛡️</span>
+            <div className={styles.stepText}>
+              <strong>Manage & Verify</strong>
+              <p>
+                Preview, share, or revoke any certificate — every credential
+                stays verifiable by code.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* toolbar (search + result count) */}
+
+        {!loading && certificates.length > 0 && (
+          <div className={styles.toolbar}>
+            <div className={styles.resultsBar}>
+              <strong>{filteredCertificates.length}</strong>
+              <span>of {certificates.length} certificates</span>
+            </div>
+
+            <div className={styles.searchBox}>
+              <span className={styles.searchIcon}>⌕</span>
+              <input
+                type="text"
+                placeholder="Search by student name or course..."
+                value={search}
+                onChange={handleSearchChange}
+                className={styles.searchInput}
+                aria-label="Search certificates by student name or course"
+              />
+              {search && (
+                <button
+                  type="button"
+                  className={styles.searchClear}
+                  onClick={() => setSearch("")}
+                >
+                  ×
+                </button>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* content */}
+
+        {loading ? (
+          <CertificateSkeleton />
+        ) : certificates.length === 0 ? (
+          <div className={styles.emptyCard}>
+            <div className={styles.emptyIcon}>📜</div>
+            <h3>No certificates found</h3>
+            <p>
+              Course completion certificates issued by you will appear here.
+              Approve a student capstone to generate the first credential.
+            </p>
+          </div>
+        ) : filteredCertificates.length === 0 ? (
+          <div className={styles.emptyCard}>
+            <div className={styles.emptyIcon}>🔍</div>
+            <h3>No matching certificates</h3>
+            <p>
+              No certificates match your search. Try a different student name or
+              course.
+            </p>
+            <button
+              type="button"
+              className={styles.clearSearchBtn}
+              onClick={() => setSearch("")}
             >
-              ✓
-            </span>
-            <div className={styles.statMeta}>
-              <strong>{pdfsReady}</strong>
-              <span>PDFs Ready</span>
-            </div>
+              Clear Search
+            </button>
           </div>
-        </div>
-      </section>
-
-      {/* how it works (static) */}
-
-      <section className={styles.howItWorks}>
-        <div className={styles.step}>
-          <span className={styles.stepIcon}>📝</span>
-          <div className={styles.stepText}>
-            <strong>Approve the Capstone</strong>
-            <p>
-              Certificate issuance starts the moment a capstone submission is
-              approved by an admin.
-            </p>
+        ) : (
+          <div className={styles.certGrid}>
+            {filteredCertificates.map((cert, index) => (
+              <CertificateCard
+                key={cert._id}
+                cert={cert}
+                index={index}
+                deleting={deletingId === cert._id}
+                onDelete={() => setDeleteTarget(cert)}
+                onView={() => handleViewPdf(cert._id)}
+              />
+            ))}
           </div>
-        </div>
+        )}
 
-        <div className={styles.step}>
-          <span className={styles.stepIcon}>📜</span>
-          <div className={styles.stepText}>
-            <strong>Generate the Credential</strong>
-            <p>
-              An official PDF with a unique credential code is created
-              instantly from the platform template.
-            </p>
-          </div>
-        </div>
+        {/* delete confirm modal */}
 
-        <div className={styles.step}>
-          <span className={styles.stepIcon}>🛡️</span>
-          <div className={styles.stepText}>
-            <strong>Manage & Verify</strong>
-            <p>
-              Preview, share, or revoke any certificate — every credential
-              stays verifiable by code.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* toolbar (search + result count) */}
-
-      {!loading && certificates.length > 0 && (
-        <div className={styles.toolbar}>
-          <div className={styles.resultsBar}>
-            <strong>{filteredCertificates.length}</strong>
-            <span>of {certificates.length} certificates</span>
-          </div>
-
-          <div className={styles.searchBox}>
-            <span className={styles.searchIcon}>⌕</span>
-            <input
-              type="text"
-              placeholder="Search by student name or course..."
-              value={search}
-              onChange={handleSearchChange}
-              className={styles.searchInput}
-              aria-label="Search certificates by student name or course"
-            />
-            {search && (
-              <button
-                type="button"
-                className={styles.searchClear}
-                onClick={() => setSearch("")}
-              >
-                ×
-              </button>
-            )}
-          </div>
-        </div>
-      )}
-
-      {/* content */}
-
-      {loading ? (
-        <CertificateSkeleton />
-      ) : certificates.length === 0 ? (
-        <div className={styles.emptyCard}>
-          <div className={styles.emptyIcon}>📜</div>
-          <h3>No certificates found</h3>
-          <p>
-            Course completion certificates issued by you will appear here.
-            Approve a student capstone to generate the first credential.
-          </p>
-        </div>
-      ) : filteredCertificates.length === 0 ? (
-        <div className={styles.emptyCard}>
-          <div className={styles.emptyIcon}>🔍</div>
-          <h3>No matching certificates</h3>
-          <p>
-            No certificates match your search. Try a different student name
-            or course.
-          </p>
-          <button
-            type="button"
-            className={styles.clearSearchBtn}
-            onClick={() => setSearch("")}
-          >
-            Clear Search
-          </button>
-        </div>
-      ) : (
-        <div className={styles.certGrid}>
-          {filteredCertificates.map((cert, index) => (
-            <CertificateCard
-              key={cert._id}
-              cert={cert}
-              index={index}
-              deleting={deletingId === cert._id}
-              onDelete={() => setDeleteTarget(cert)}
-              onView={() => handleViewPdf(cert._id)}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* delete confirm modal */}
-
-      {deleteTarget && (
-        <div
-          className={styles.modalOverlay}
-          onClick={() => setDeleteTarget(null)}
-        >
+        {deleteTarget && (
           <div
-            className={styles.confirmModal}
-            onClick={(e) => e.stopPropagation()}
+            className={styles.modalOverlay}
+            onClick={() => setDeleteTarget(null)}
           >
-            <div className={styles.confirmIcon}>🗑️</div>
+            <div
+              className={styles.confirmModal}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className={styles.confirmIcon}>🗑️</div>
 
-            <h3>Delete Certificate?</h3>
+              <h3>Delete Certificate?</h3>
 
-            <p>
-              This will permanently delete the certificate for{" "}
-              <strong>{deleteTarget.studentName || "this student"}</strong>
-              {" "}({deleteTarget.certificateCode || "—"}). The linked
-              capstone will be reset so you can re-issue it, and the
-              related verified skill will be removed.
-            </p>
+              <p>
+                This will permanently delete the certificate for{" "}
+                <strong>{deleteTarget.studentName || "this student"}</strong> (
+                {deleteTarget.certificateCode || "—"}). The linked capstone will
+                be reset so you can re-issue it, and the related verified skill
+                will be removed.
+              </p>
 
-            <div className={styles.confirmActions}>
-              <button
-                className={styles.cancelBtn}
-                onClick={() => setDeleteTarget(null)}
-                disabled={deletingId === deleteTarget._id}
-              >
-                Cancel
-              </button>
+              <div className={styles.confirmActions}>
+                <button
+                  className={styles.cancelBtn}
+                  onClick={() => setDeleteTarget(null)}
+                  disabled={deletingId === deleteTarget._id}
+                >
+                  Cancel
+                </button>
 
-              <button
-                className={styles.deleteBtn}
-                onClick={handleDelete}
-                disabled={deletingId === deleteTarget._id}
-              >
-                {deletingId === deleteTarget._id
-                  ? "Deleting..."
-                  : "Delete Certificate"}
-              </button>
+                <button
+                  className={styles.deleteBtn}
+                  onClick={handleDelete}
+                  disabled={deletingId === deleteTarget._id}
+                >
+                  {deletingId === deleteTarget._id
+                    ? "Deleting..."
+                    : "Delete Certificate"}
+                </button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
-    </div>
+        )}
+      </div>
+    </Scroll>
   );
 };
 
@@ -379,9 +380,7 @@ const CertificateCard = ({
   onView,
 }) => {
   const courseTitle =
-    cert.courseId?.title ||
-    cert.metadata?.entityName ||
-    "Course";
+    cert.courseId?.title || cert.metadata?.entityName || "Course";
 
   return (
     <article className={styles.certCard} style={{ "--card-index": index }}>
@@ -397,9 +396,7 @@ const CertificateCard = ({
         </div>
 
         <div className={styles.typeInfo}>
-          <span className={styles.certificateLabel}>
-            COURSE COMPLETION
-          </span>
+          <span className={styles.certificateLabel}>COURSE COMPLETION</span>
 
           <span className={styles.typeBadge}>
             <span className={styles.statusDot} />

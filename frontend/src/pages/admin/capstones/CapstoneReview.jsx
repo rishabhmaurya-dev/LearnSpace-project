@@ -1,6 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import Scroll from "../../../components/common/Scroll";
 
 import {
   fetchCapstoneStats,
@@ -195,361 +196,373 @@ const CapstoneReview = () => {
   };
 
   return (
-    <div className={styles.container}>
-      {/* PAGE HEADER */}
-      <div className={styles.pageHeader}>
-        <div>
-          <h1>
-            <GradualSpacing text="Capstone Review" />
-          </h1>
-          <p>Review and approve student capstone submissions</p>
+    <Scroll>
+      <div className={styles.container}>
+        {/* PAGE HEADER */}
+        <div className={styles.pageHeader}>
+          <div>
+            <h1>
+              <GradualSpacing text="Capstone Review" />
+            </h1>
+            <p>Review and approve student capstone submissions</p>
+          </div>
         </div>
-      </div>
-      
-      {/* STAT CARDS */}
-      <div className={styles.statsGrid}>
-        <StatCard
-          label="Total Submissions"
-          value={stats?.total || 0}
-          icon="📦"
-        />
-        <StatCard
-          label="Pending Review"
-          value={stats?.pending || 0}
-          icon="⏳"
-          tone="warning"
-        />
-        <StatCard
-          label="Approved"
-          value={stats?.approved || 0}
-          icon="✅"
-          tone="success"
-        />
-        <StatCard
-          label="Rejected"
-          value={stats?.rejected || 0}
-          icon="❌"
-          tone="danger"
-        />
-      </div>
 
-      {/* FILTERS */}
-      <div className={styles.filters}>
-        <div className={styles.searchBox}>
-          <span className={styles.searchIcon}>🔍</span>
-          <input
-            type="text"
-            placeholder="Search by student, email, or course..."
-            value={search}
-            onChange={(e) => {
-              setSearch(e.target.value);
-              setPage(1);
-            }}
+        {/* STAT CARDS */}
+        <div className={styles.statsGrid}>
+          <StatCard
+            label="Total Submissions"
+            value={stats?.total || 0}
+            icon="📦"
+          />
+          <StatCard
+            label="Pending Review"
+            value={stats?.pending || 0}
+            icon="⏳"
+            tone="warning"
+          />
+          <StatCard
+            label="Approved"
+            value={stats?.approved || 0}
+            icon="✅"
+            tone="success"
+          />
+          <StatCard
+            label="Rejected"
+            value={stats?.rejected || 0}
+            icon="❌"
+            tone="danger"
           />
         </div>
 
-        <select
-          className={styles.select}
-          value={status}
-          onChange={(e) => {
-            setStatus(e.target.value);
-            setPage(1);
-          }}
-        >
-          <option value="">All Status</option>
-          <option value="PENDING">Pending</option>
-          <option value="APPROVED">Approved</option>
-          <option value="REJECTED">Rejected</option>
-        </select>
-      </div>
+        {/* FILTERS */}
+        <div className={styles.filters}>
+          <div className={styles.searchBox}>
+            <span className={styles.searchIcon}>🔍</span>
+            <input
+              type="text"
+              placeholder="Search by student, email, or course..."
+              value={search}
+              onChange={(e) => {
+                setSearch(e.target.value);
+                setPage(1);
+              }}
+            />
+          </div>
 
-      {/* SUBMISSIONS LIST */}
-      {loading ? (
-        <div className={styles.submissionList}>
-          <CapstoneSubmissionsSkeleton />
+          <select
+            className={styles.select}
+            value={status}
+            onChange={(e) => {
+              setStatus(e.target.value);
+              setPage(1);
+            }}
+          >
+            <option value="">All Status</option>
+            <option value="PENDING">Pending</option>
+            <option value="APPROVED">Approved</option>
+            <option value="REJECTED">Rejected</option>
+          </select>
         </div>
-      ) : submissions.length === 0 ? (
-        <div className={styles.stateBox}>No submissions found</div>
-      ) : (
-        <div className={styles.submissionList}>
-          {submissions.map((submission) => (
-            <div key={submission._id} className={styles.submissionCard}>
-              <div className={styles.submissionHeader}>
-                <div className={styles.studentInfo}>
-                  <div className={styles.avatar}>
-                    {submission.student?.name?.charAt(0)?.toUpperCase() || "?"}
+
+        {/* SUBMISSIONS LIST */}
+        {loading ? (
+          <div className={styles.submissionList}>
+            <CapstoneSubmissionsSkeleton />
+          </div>
+        ) : submissions.length === 0 ? (
+          <div className={styles.stateBox}>No submissions found</div>
+        ) : (
+          <div className={styles.submissionList}>
+            {submissions.map((submission) => (
+              <div key={submission._id} className={styles.submissionCard}>
+                <div className={styles.submissionHeader}>
+                  <div className={styles.studentInfo}>
+                    <div className={styles.avatar}>
+                      {submission.student?.name?.charAt(0)?.toUpperCase() ||
+                        "?"}
+                    </div>
+                    <div>
+                      <strong>{submission.student?.name || "Unknown"}</strong>
+                      <small>{submission.student?.email || ""}</small>
+                    </div>
                   </div>
-                  <div>
-                    <strong>{submission.student?.name || "Unknown"}</strong>
-                    <small>{submission.student?.email || ""}</small>
-                  </div>
+
+                  <span
+                    className={`${styles.statusBadge} ${
+                      submission.status === "APPROVED"
+                        ? styles.statusApproved
+                        : submission.status === "REJECTED"
+                          ? styles.statusRejected
+                          : styles.statusPending
+                    }`}
+                  >
+                    {submission.status}
+                  </span>
                 </div>
 
-                <span
-                  className={`${styles.statusBadge} ${
-                    submission.status === "APPROVED"
-                      ? styles.statusApproved
-                      : submission.status === "REJECTED"
-                        ? styles.statusRejected
-                        : styles.statusPending
-                  }`}
-                >
-                  {submission.status}
-                </span>
-              </div>
-
-              <div className={styles.courseInfo}>
-                <strong>{submission.course?.title || "Unknown Course"}</strong>
-                <small>{submission.course?.category || ""}</small>
-              </div>
-
-              <div className={styles.linksRow}>
-                <a
-                  href={submission.githubRepoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  🔗 GitHub Repo
-                </a>
-                <a
-                  href={submission.liveDemoUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  🌐 Live Demo
-                </a>
-              </div>
-
-              {submission.adminFeedback && (
-                <p className={styles.feedbackText}>
-                  <strong>Feedback:</strong> {submission.adminFeedback}
-                </p>
-              )}
-
-              <div className={styles.submissionMeta}>
-                <span>Submitted {formatDate(submission.createdAt)}</span>
-                {submission.submissionVersion > 1 && (
-                  <span>Version {submission.submissionVersion}</span>
-                )}
-                {submission.reviewedAt && (
-                  <span>Reviewed {formatDate(submission.reviewedAt)}</span>
-                )}
-              </div>
-
-              {/* ACTION BUTTONS (DYNMICALLY SWITCHES TO ISSUE CERTIFICATE ON APPROVE) */}
-              {submission.status === "PENDING" && (
-                <div className={styles.reviewActions}>
-                  <button
-                    className={styles.approveBtn}
-                    onClick={() => openReview(submission, "APPROVE")}
-                  >
-                    ✓ Approve
-                  </button>
-                  <button
-                    className={styles.rejectBtn}
-                    onClick={() => openReview(submission, "REJECT")}
-                  >
-                    ✕ Reject
-                  </button>
+                <div className={styles.courseInfo}>
+                  <strong>
+                    {submission.course?.title || "Unknown Course"}
+                  </strong>
+                  <small>{submission.course?.category || ""}</small>
                 </div>
-              )}
 
-              {submission.status === "APPROVED" && (
-                <div className={styles.reviewActions}>
-                  {submission.certificateIssued ? (
-                    <span className={styles.certIssuedBadge}>
-                      🎓 Certificate Issued
-                    </span>
-                  ) : (
-                    <button
-                      className={styles.certBtn}
-                      onClick={() => openCertificate(submission)}
-                    >
-                      🎓 Issue Certificate
-                    </button>
+                <div className={styles.linksRow}>
+                  <a
+                    href={submission.githubRepoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    🔗 GitHub Repo
+                  </a>
+                  <a
+                    href={submission.liveDemoUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    🌐 Live Demo
+                  </a>
+                </div>
+
+                {submission.adminFeedback && (
+                  <p className={styles.feedbackText}>
+                    <strong>Feedback:</strong> {submission.adminFeedback}
+                  </p>
+                )}
+
+                <div className={styles.submissionMeta}>
+                  <span>Submitted {formatDate(submission.createdAt)}</span>
+                  {submission.submissionVersion > 1 && (
+                    <span>Version {submission.submissionVersion}</span>
+                  )}
+                  {submission.reviewedAt && (
+                    <span>Reviewed {formatDate(submission.reviewedAt)}</span>
                   )}
                 </div>
-              )}
-            </div>
-          ))}
-        </div>
-      )}
 
-      {/* PAGINATION */}
-      {submissions.length > 0 && (
-        <div className={styles.pagination}>
-          <button
-            disabled={page <= 1}
-            onClick={() => handlePageChange(page - 1)}
-          >
-            ← Prev
-          </button>
-          <span>
-            Page {pagination.currentPage || page} of {totalPages}
-          </span>
-          <button
-            disabled={page >= totalPages}
-            onClick={() => handlePageChange(page + 1)}
-          >
-            Next →
-          </button>
-        </div>
-      )}
+                {/* ACTION BUTTONS (DYNMICALLY SWITCHES TO ISSUE CERTIFICATE ON APPROVE) */}
+                {submission.status === "PENDING" && (
+                  <div className={styles.reviewActions}>
+                    <button
+                      className={styles.approveBtn}
+                      onClick={() => openReview(submission, "APPROVE")}
+                    >
+                      ✓ Approve
+                    </button>
+                    <button
+                      className={styles.rejectBtn}
+                      onClick={() => openReview(submission, "REJECT")}
+                    >
+                      ✕ Reject
+                    </button>
+                  </div>
+                )}
 
-      {/* REVIEW MODAL */}
-      {reviewTarget && (
-        <div
-          className={styles.modalOverlay}
-          onClick={() => setReviewTarget(null)}
-        >
-          <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
-            <div className={styles.modalHeader}>
-              <h3>
-                {reviewAction === "APPROVE"
-                  ? "Approve Capstone"
-                  : "Reject Capstone"}
-              </h3>
-              <button
-                className={styles.modalClose}
-                onClick={() => setReviewTarget(null)}
-              >
-                ✕
-              </button>
-            </div>
-
-            <div className={styles.modalBody}>
-              <div className={styles.reviewInfo}>
-                <p>
-                  <strong>Student:</strong> {reviewTarget.student?.name || "—"}
-                </p>
-                <p>
-                  <strong>Course:</strong> {reviewTarget.course?.title || "—"}
-                </p>
-                <p>
-                  <strong>Repo:</strong>{" "}
-                  <a
-                    href={reviewTarget.githubRepoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {reviewTarget.githubRepoUrl || "—"}
-                  </a>
-                </p>
-                <p>
-                  <strong>Demo:</strong>{" "}
-                  <a
-                    href={reviewTarget.liveDemoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {reviewTarget.liveDemoUrl || "—"}
-                  </a>
-                </p>
+                {submission.status === "APPROVED" && (
+                  <div className={styles.reviewActions}>
+                    {submission.certificateIssued ? (
+                      <span className={styles.certIssuedBadge}>
+                        🎓 Certificate Issued
+                      </span>
+                    ) : (
+                      <button
+                        className={styles.certBtn}
+                        onClick={() => openCertificate(submission)}
+                      >
+                        🎓 Issue Certificate
+                      </button>
+                    )}
+                  </div>
+                )}
               </div>
+            ))}
+          </div>
+        )}
 
-              <div className={styles.formGroup}>
-                <label>
+        {/* PAGINATION */}
+        {submissions.length > 0 && (
+          <div className={styles.pagination}>
+            <button
+              disabled={page <= 1}
+              onClick={() => handlePageChange(page - 1)}
+            >
+              ← Prev
+            </button>
+            <span>
+              Page {pagination.currentPage || page} of {totalPages}
+            </span>
+            <button
+              disabled={page >= totalPages}
+              onClick={() => handlePageChange(page + 1)}
+            >
+              Next →
+            </button>
+          </div>
+        )}
+
+        {/* REVIEW MODAL */}
+        {reviewTarget && (
+          <div
+            className={styles.modalOverlay}
+            onClick={() => setReviewTarget(null)}
+          >
+            <div className={styles.modal} onClick={(e) => e.stopPropagation()}>
+              <div className={styles.modalHeader}>
+                <h3>
                   {reviewAction === "APPROVE"
-                    ? "Feedback (optional)"
-                    : "Rejection Feedback *"}
-                </label>
-                <textarea
-                  className={styles.textarea}
-                  rows="4"
-                  placeholder="Enter feedback for the student..."
-                  value={reviewFeedback}
-                  onChange={(e) => setReviewFeedback(e.target.value)}
-                />
-              </div>
-
-              <div className={styles.modalActions}>
+                    ? "Approve Capstone"
+                    : "Reject Capstone"}
+                </h3>
                 <button
-                  className={styles.cancelBtn}
+                  className={styles.modalClose}
                   onClick={() => setReviewTarget(null)}
                 >
-                  Cancel
-                </button>
-                <button
-                  className={
-                    reviewAction === "APPROVE"
-                      ? styles.approveBtn
-                      : styles.rejectBtn
-                  }
-                  disabled={
-                    operationLoading ||
-                    (reviewAction === "REJECT" && !reviewFeedback.trim())
-                  }
-                  onClick={handleSubmit}
-                >
-                  {reviewAction === "APPROVE" ? "✓ Approve" : "✕ Reject"}
+                  ✕
                 </button>
               </div>
-            </div>
-          </div>
-        </div>
-      )}
 
-      {/* CERTIFICATE PREVIEW MODAL */}
-      {certificateTarget && (
-        <div className={styles.modalOverlay} onClick={closeCertificate}>
-          <div
-            className={`${styles.modal} ${styles.certModal}`}
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className={styles.modalHeader}>
-              <h3>Certificate Preview</h3>
-              <button className={styles.modalClose} onClick={closeCertificate}>
-                ✕
-              </button>
-            </div>
+              <div className={styles.modalBody}>
+                <div className={styles.reviewInfo}>
+                  <p>
+                    <strong>Student:</strong>{" "}
+                    {reviewTarget.student?.name || "—"}
+                  </p>
+                  <p>
+                    <strong>Course:</strong> {reviewTarget.course?.title || "—"}
+                  </p>
+                  <p>
+                    <strong>Repo:</strong>{" "}
+                    <a
+                      href={reviewTarget.githubRepoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {reviewTarget.githubRepoUrl || "—"}
+                    </a>
+                  </p>
+                  <p>
+                    <strong>Demo:</strong>{" "}
+                    <a
+                      href={reviewTarget.liveDemoUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {reviewTarget.liveDemoUrl || "—"}
+                    </a>
+                  </p>
+                </div>
 
-            <div className={styles.modalBody}>
-              {previewLoading && (
-                <div className={styles.stateBox}>Generating preview...</div>
-              )}
-
-              {certError && (
-                <div className={styles.errorAlert}>{certError}</div>
-              )}
-
-              {!previewLoading && certPreview?.url && (
-                <div className={styles.certPreview}>
-                  <iframe
-                    src={certPreview.url}
-                    title="Certificate Preview"
-                    className={styles.certPreviewFrame}
+                <div className={styles.formGroup}>
+                  <label>
+                    {reviewAction === "APPROVE"
+                      ? "Feedback (optional)"
+                      : "Rejection Feedback *"}
+                  </label>
+                  <textarea
+                    className={styles.textarea}
+                    rows="4"
+                    placeholder="Enter feedback for the student..."
+                    value={reviewFeedback}
+                    onChange={(e) => setReviewFeedback(e.target.value)}
                   />
                 </div>
-              )}
 
-              {!previewLoading && !certPreview?.url && !certError && (
-                <div className={styles.stateBox}>
-                  No preview available for this submission.
+                <div className={styles.modalActions}>
+                  <button
+                    className={styles.cancelBtn}
+                    onClick={() => setReviewTarget(null)}
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    className={
+                      reviewAction === "APPROVE"
+                        ? styles.approveBtn
+                        : styles.rejectBtn
+                    }
+                    disabled={
+                      operationLoading ||
+                      (reviewAction === "REJECT" && !reviewFeedback.trim())
+                    }
+                    onClick={handleSubmit}
+                  >
+                    {reviewAction === "APPROVE" ? "✓ Approve" : "✕ Reject"}
+                  </button>
                 </div>
-              )}
-
-              <div className={styles.modalActions}>
-                <button className={styles.cancelBtn} onClick={closeCertificate}>
-                  Cancel
-                </button>
-
-                <button
-                  className={styles.certBtn}
-                  disabled={sending || !certPreview?.url}
-                  onClick={handleSendCertificate}
-                >
-                  {sending
-                    ? "Issuing..."
-                    : `Issue & Send to ${
-                        certificateTarget.student?.name || "Student"
-                      }`}
-                </button>
               </div>
             </div>
           </div>
-        </div>
-      )}
-    </div>
+        )}
+
+        {/* CERTIFICATE PREVIEW MODAL */}
+        {certificateTarget && (
+          <div className={styles.modalOverlay} onClick={closeCertificate}>
+            <div
+              className={`${styles.modal} ${styles.certModal}`}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className={styles.modalHeader}>
+                <h3>Certificate Preview</h3>
+                <button
+                  className={styles.modalClose}
+                  onClick={closeCertificate}
+                >
+                  ✕
+                </button>
+              </div>
+
+              <div className={styles.modalBody}>
+                {previewLoading && (
+                  <div className={styles.stateBox}>Generating preview...</div>
+                )}
+
+                {certError && (
+                  <div className={styles.errorAlert}>{certError}</div>
+                )}
+
+                {!previewLoading && certPreview?.url && (
+                  <div className={styles.certPreview}>
+                    <iframe
+                      src={certPreview.url}
+                      title="Certificate Preview"
+                      className={styles.certPreviewFrame}
+                    />
+                  </div>
+                )}
+
+                {!previewLoading && !certPreview?.url && !certError && (
+                  <div className={styles.stateBox}>
+                    No preview available for this submission.
+                  </div>
+                )}
+
+                <div className={styles.modalActions}>
+                  <button
+                    className={styles.cancelBtn}
+                    onClick={closeCertificate}
+                  >
+                    Cancel
+                  </button>
+
+                  <button
+                    className={styles.certBtn}
+                    disabled={sending || !certPreview?.url}
+                    onClick={handleSendCertificate}
+                  >
+                    {sending
+                      ? "Issuing..."
+                      : `Issue & Send to ${
+                          certificateTarget.student?.name || "Student"
+                        }`}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </Scroll>
   );
 };
 

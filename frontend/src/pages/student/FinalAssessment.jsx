@@ -19,6 +19,7 @@ import {
 
 import styles from "./FinalAssessment.module.css";
 import { AssessmentSkeleton } from "../../components/AppSkeletons";
+import Scroll from "../../components/common/Scroll";
 
 const FinalAssessment = () => {
   const dispatch = useDispatch();

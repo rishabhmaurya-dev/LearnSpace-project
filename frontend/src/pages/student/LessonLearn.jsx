@@ -31,6 +31,7 @@ import {
 
 import styles from "./LessonLearn.module.css";
 import { LearnPageSkeleton } from "../../components/AppSkeletons";
+import Scroll from "../../components/common/Scroll";
 
 const normalizeCodeExample = (content) => {
   if (!content) return "";
@@ -323,222 +324,80 @@ const LessonLearn = () => {
   };
 
   return (
-    <div className={styles.lessonPage}>
-      <Link
-        to={`/student/courses/${courseId}/learn`}
-        className={styles.backButton}
-      >
-        ← Back to Lessons
-      </Link>
+    <Scroll>
+      <div className={styles.lessonPage}>
+        <Link
+          to={`/student/courses/${courseId}/learn`}
+          className={styles.backButton}
+        >
+          Back to Lessons
+        </Link>
 
-      <header className={styles.lessonHeader}>
-        <span>LESSON {lesson.lessonNumber}</span>
+        <header className={styles.lessonHeader}>
+          <span>LESSON {lesson.lessonNumber}</span>
 
-        <h1>{lesson.title}</h1>
+          <h1>{lesson.title}</h1>
 
-        <div className={styles.lessonProgressTrack}>
-          <div
-            className={styles.lessonProgressFill}
-            style={{
-              width: `${Math.round(
-                ((currentIndex + 1) / Math.max(lessons.length, 1)) * 100,
-              )}%`,
-            }}
-          />
-        </div>
-
-        <div className={styles.headerMeta}>
-          {learningData.course?.title && (
-            <span className={styles.metaChip}>
-              📚 {learningData.course.title}
-            </span>
-          )}
-
-          <span className={styles.metaChip}>
-            ▤ Lesson {currentIndex + 1} of {lessons.length}
-          </span>
-
-          {lesson.mcqCount > 0 && (
-            <span className={styles.metaChip}>📝 {lesson.mcqCount} MCQs</span>
-          )}
-
-          {typeof learningData.course?.lessonQuizPassingPercentage ===
-            "number" && (
-            <span className={styles.metaChip}>
-              🎯 Pass: {learningData.course.lessonQuizPassingPercentage}%
-            </span>
-          )}
-
-          {lesson.isCompleted ? (
-            <span className={`${styles.metaChip} ${styles.metaDone}`}>
-              ✓ Completed
-            </span>
-          ) : (
-            <span className={`${styles.metaChip} ${styles.metaProgress}`}>
-              ⏳ In Progress
-            </span>
-          )}
-
-          {lesson.isQuizPassed && (
-            <span className={`${styles.metaChip} ${styles.metaPassed}`}>
-              🏅 Quiz: {lesson.quizScore}%
-            </span>
-          )}
-
-          {!lesson.isQuizPassed && lesson.quizAttempts > 0 && (
-            <span className={styles.metaChip}>
-              🔁 Attempts: {lesson.quizAttempts}
-            </span>
-          )}
-        </div>
-      </header>
-
-      {lesson.videoUrl && (
-        <section className={styles.contentCard}>
-          <h2>🎥 Video Lesson</h2>
-
-          <div className={styles.videoWrapper}>
-            <iframe
-              src={getYouTubeEmbedUrl(lesson.videoUrl)}
-              title={lesson.title}
-              allowFullScreen
+          <div className={styles.lessonProgressTrack}>
+            <div
+              className={styles.lessonProgressFill}
+              style={{
+                width: `${Math.round(
+                  ((currentIndex + 1) / Math.max(lessons.length, 1)) * 100,
+                )}%`,
+              }}
             />
           </div>
-        </section>
-      )}
 
-      <section className={styles.theorySection}>
-        {lesson.topicHeading && <h2>{lesson.topicHeading}</h2>}
-
-        <div className={styles.theoryBlocks}>
-          {lesson.definition && (
-            <div className={styles.definitionBlock}>
-              <h3>📖 Definition</h3>
-
-              <MarkdownContent text={lesson.definition} />
-            </div>
-          )}
-
-          {lesson.detailedMeaning && (
-            <div className={styles.meaningBlock}>
-              <h3>🧠 Detailed Meaning</h3>
-
-              <MarkdownContent text={lesson.detailedMeaning} />
-            </div>
-          )}
-        </div>
-      </section>
-
-      {lesson.example && (
-        <section className={styles.exampleBlock}>
-          <h2>💡 Example</h2>
-
-          <MarkdownContent text={lesson.example} />
-        </section>
-      )}
-
-      {lesson.codeExample && (
-        <section className={styles.contentCard}>
-          <div className={styles.codeBlock}>
-            <div className={styles.codeBlockHeader}>
-              <span className={styles.codeBlockLabel}>
-                {lesson.codeLanguage
-                  ? `💻 Code Example (${lesson.codeLanguage})`
-                  : "💻 Code Example"}
+          <div className={styles.headerMeta}>
+            {learningData.course?.title && (
+              <span className={styles.metaChip}>
+                {learningData.course.title}
               </span>
-
-              <button
-                type="button"
-                className={styles.copyBtn}
-                onClick={handleCopyCode}
-              >
-                {codeCopied ? "✓ Copied!" : "📋 Copy"}
-              </button>
-            </div>
-
-            <SyntaxHighlighter
-              style={oneDark}
-              language={lesson.codeLanguage || "plaintext"}
-              customStyle={{
-                margin: 0,
-                borderRadius: 0,
-                background: "transparent",
-                fontSize: "13.5px",
-                lineHeight: "1.8",
-              }}
-            >
-              {normalizeCodeExample(lesson.codeExample)}
-            </SyntaxHighlighter>
+            )}
+            <span className={styles.metaChip}>
+              Lesson {currentIndex + 1} of {lessons.length}
+            </span>
           </div>
+        </header>
 
-          {lesson.codeExampleExplanation && (
-            <div className={styles.codeExplanation}>
-              <h3>📝 Explanation</h3>
-
-              <MarkdownContent text={lesson.codeExampleExplanation} />
+        {lesson.videoUrl && (
+          <section className={styles.contentCard}>
+            <h2>Video Lesson</h2>
+            <div className={styles.videoWrapper}>
+              <iframe
+                src={getYouTubeEmbedUrl(lesson.videoUrl)}
+                title={lesson.title}
+                allowFullScreen
+              />
             </div>
-          )}
-        </section>
-      )}
-
-      {lesson.notesPdfUrl && (
-        <section className={styles.contentCard}>
-          <h2>📄 Lesson Notes</h2>
-
-          <a
-            href={resolveNotesUrl(lesson.notesPdfUrl)}
-            target="_blank"
-            rel="noreferrer"
-          >
-            View Notes
-          </a>
-        </section>
-      )}
-
-      <section className={styles.quizCard}>
-        <h2>📝 Lesson Quiz</h2>
-
-        {lesson.isQuizPassed ? (
-          <div className={styles.completedQuiz}>
-            <h3>✓ Quiz Completed</h3>
-
-            <p>Score: {lesson.quizScore}%</p>
-          </div>
-        ) : !lessonQuiz ? (
-          <button type="button" onClick={openQuiz}>
-            Start Quiz
-          </button>
-        ) : (
-          <QuizView
-            quiz={lessonQuiz}
-            answers={quizAnswers}
-            result={lessonQuizResult}
-            submitting={submitting}
-            onAnswer={handleAnswer}
-            onSubmit={submitQuiz}
-            onRetry={handleRetryQuiz}
-          />
+          </section>
         )}
 
-        {lesson.isQuizPassed &&
-          (nextLesson ? (
-            <button
-              type="button"
-              className={styles.nextLessonBtn}
-              onClick={handleNextLesson}
-            >
-              Next Lesson →
-            </button>
+        {lesson.codeExample && (
+          <section className={styles.contentCard}>
+            <pre>{normalizeCodeExample(lesson.codeExample)}</pre>
+          </section>
+        )}
+
+        <section className={styles.quizCard}>
+          <h2>Lesson Quiz</h2>
+          {!lessonQuiz ? (
+            <button type="button" onClick={openQuiz}>Start Quiz</button>
           ) : (
-            <Link
-              to={`/student/courses/${courseId}/final`}
-              className={styles.nextLessonBtn}
-            >
-              Go to Final Assessment →
-            </Link>
-          ))}
-      </section>
-    </div>
+            <QuizView
+              quiz={lessonQuiz}
+              answers={quizAnswers}
+              result={lessonQuizResult}
+              submitting={submitting}
+              onAnswer={handleAnswer}
+              onSubmit={submitQuiz}
+              onRetry={handleRetryQuiz}
+            />
+          )}
+        </section>
+      </div>
+    </Scroll>
   );
 };
 

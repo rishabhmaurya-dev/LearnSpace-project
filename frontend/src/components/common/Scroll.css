@@ -1,0 +1,54 @@
+/* Base scroll animation (opt-in via [data-scroll]) */
+[data-scroll] {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 560ms ease,
+    transform 560ms ease;
+  will-change: opacity, transform;
+}
+
+[data-scroll].is-scroll-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Optional variants */
+[data-scroll="fade-up"].is-scroll-visible,
+[data-scroll="fade"].is-scroll-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-scroll="fade"] {
+  transform: none;
+}
+
+[data-scroll="slide-left"] {
+  transform: translate3d(18px, 0, 0);
+}
+[data-scroll="slide-left"].is-scroll-visible {
+  transform: translate3d(0, 0, 0);
+}
+
+[data-scroll="slide-right"] {
+  transform: translate3d(-18px, 0, 0);
+}
+[data-scroll="slide-right"].is-scroll-visible {
+  transform: translate3d(0, 0, 0);
+}
+
+[data-scroll="zoom-in"] {
+  transform: scale(0.98);
+}
+[data-scroll="zoom-in"].is-scroll-visible {
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-scroll] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

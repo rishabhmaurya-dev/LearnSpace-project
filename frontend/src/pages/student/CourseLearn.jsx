@@ -7,6 +7,7 @@ import { Link, useParams } from "react-router-dom";
 import { fetchCourseLearningData } from "../../features/student/studentCourseThunks";
 
 import { LearnPageSkeleton } from "../../components/AppSkeletons";
+import Scroll from "../../components/common/Scroll";
 import styles from "./Courselearn.module.css";
 
 const CourseLearn = () => {
@@ -41,14 +42,20 @@ const CourseLearn = () => {
   }, [learningData]);
 
   if (learningLoading && !learningData) {
-    return <LearnPageSkeleton />;
+    return (
+      <Scroll>
+        <LearnPageSkeleton />
+      </Scroll>
+    );
   }
 
   if (error && !learningData) {
     return (
-      <div className={styles.courseState}>
-        <p>{error}</p>
-      </div>
+      <Scroll>
+        <div className={styles.courseState}>
+          <p>{error}</p>
+        </div>
+      </Scroll>
     );
   }
 
@@ -75,244 +82,225 @@ const CourseLearn = () => {
   const courseDone = progress.isCompleted || percent >= 100;
 
   return (
-    <div className={styles.learnPage}>
-      <header className={styles.learnHeader}>
-        <div className={styles.headerContent}>
-          <div className={styles.headerText}>
-            <span className={styles.sectionEyebrow}>📚 Course Learning</span>
+    <Scroll>
+      <div className={styles.learnPage}>
+        <header className={styles.learnHeader}>
+          <div className={styles.headerContent}>
+            <div className={styles.headerText}>
+              <span className={styles.sectionEyebrow}>Course Learning</span>
 
-            <h1>{course.title}</h1>
+              <h1>{course.title}</h1>
 
-            <p>{course.description}</p>
+              <p>{course.description}</p>
 
-            <div className={styles.metaChips}>
-              {course.category && (
-                <span className={styles.metaChip}>🏷️ {course.category}</span>
+              <div className={styles.metaChips}>
+                {course.category && (
+                  <span className={styles.metaChip}>{course.category}</span>
+                )}
+
+                <span className={styles.metaChip}>{totalCount} Lessons</span>
+
+                {typeof course.lessonQuizPassingPercentage === "number" && (
+                  <span className={styles.metaChip}>
+                    {course.lessonQuizPassingPercentage}% to pass each quiz
+                  </span>
+                )}
+
+                {course.quizTimeLimitMinutes ? (
+                  <span className={styles.metaChip}>
+                    {course.quizTimeLimitMinutes} min final quiz
+                  </span>
+                ) : null}
+              </div>
+            </div>
+
+            <div className={styles.headerMedia}>
+              {course.thumbnailUrl ? (
+                <img src={course.thumbnailUrl} alt={course.title} />
+              ) : (
+                <div className={styles.mediaFallback}>Course</div>
+              )}
+            </div>
+          </div>
+        </header>
+
+        <section className={styles.progressCard}>
+          <div className={styles.progressTop}>
+            <div>
+              <span>YOUR PROGRESS</span>
+
+              <h2>{percent}% Complete</h2>
+            </div>
+
+            <div className={styles.progressActions}>
+              {continueLesson && (
+                <Link
+                  to={`/student/courses/${courseId}/learn/${continueLesson._id}`}
+                  className={styles.continueBtn}
+                >
+                  {completedCount > 0 ? "Continue Learning" : "Start Learning"} →
+                </Link>
               )}
 
-              <span className={styles.metaChip}>▤ {totalCount} Lessons</span>
-
-              {typeof course.lessonQuizPassingPercentage === "number" && (
-                <span className={styles.metaChip}>
-                  🎯 {course.lessonQuizPassingPercentage}% to pass each quiz
-                </span>
-              )}
-
-              {course.quizTimeLimitMinutes ? (
-                <span className={styles.metaChip}>
-                  ⏱️ {course.quizTimeLimitMinutes} min final quiz
-                </span>
-              ) : null}
+              <div className={styles.lessonCounter}>
+                {completedCount}/{totalCount} Lessons
+              </div>
             </div>
           </div>
 
-          <div className={styles.headerMedia}>
-            {course.thumbnailUrl ? (
-              <img src={course.thumbnailUrl} alt={course.title} />
-            ) : (
-              <div className={styles.mediaFallback}>📚</div>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <section className={styles.progressCard}>
-        <div className={styles.progressTop}>
-          <div>
-            <span>YOUR PROGRESS</span>
-
-            <h2>{percent}% Complete</h2>
+          <div className={styles.progressTrack}>
+            <div
+              className={styles.progressFill}
+              style={{
+                width: `${percent}%`,
+              }}
+            />
           </div>
 
-          <div className={styles.progressActions}>
-            {continueLesson && (
-              <Link
-                to={`/student/courses/${courseId}/learn/${continueLesson._id}`}
-                className={styles.continueBtn}
-              >
-                {completedCount > 0 ? "Continue Learning" : "Start Learning"}→
-              </Link>
-            )}
+          <div className={styles.progressStats}>
+            <div className={styles.statItem}>
+              <strong>{completedCount}</strong>
 
-            <div className={styles.lessonCounter}>
-              {completedCount}/{totalCount} Lessons
+              <span>Completed</span>
+            </div>
+
+            <div className={styles.statItem}>
+              <strong>{remainingCount}</strong>
+
+              <span>Remaining</span>
+            </div>
+
+            <div className={styles.statItem}>
+              <strong>{quizzesPassed}</strong>
+
+              <span>Quizzes Passed</span>
+            </div>
+
+            <div
+              className={`${styles.statItem} ${
+                progress.isQuizPassed ? styles.statSuccess : ""
+              }`}
+            >
+              <strong>
+                {progress.isQuizPassed
+                  ? `${progress.quizScore ?? 0}%`
+                  : courseDone
+                    ? "Pending"
+                    : "Locked"}
+              </strong>
+
+              <span>Final Quiz</span>
             </div>
           </div>
-        </div>
+        </section>
 
-        <div className={styles.progressTrack}>
-          <div
-            className={styles.progressFill}
-            style={{
-              width: `${percent}%`,
-            }}
-          />
-        </div>
+        <section className={styles.lessonsSection}>
+          <div className={styles.lessonsHeader}>
+            <div>
+              <span className={styles.sectionEyebrow}>Course Content</span>
 
-        <div className={styles.progressStats}>
-          <div className={styles.statItem}>
-            <strong>{completedCount}</strong>
+              <h2>Lessons</h2>
+            </div>
 
-            <span>Completed</span>
+            <span>
+              {completedCount} of {totalCount} done
+            </span>
           </div>
 
-          <div className={styles.statItem}>
-            <strong>{remainingCount}</strong>
+          <div className={styles.lessonList}>
+            {lessons.map((lesson) => {
+              const isLocked = !lesson.isUnlocked;
 
-            <span>Remaining</span>
-          </div>
+              return (
+                <div
+                  key={lesson._id}
+                  className={`${styles.lessonCard} ${
+                    isLocked ? styles.lessonLocked : ""
+                  }`}
+                >
+                  <div className={styles.lessonNumber}>
+                    {lesson.isCompleted ? "Done" : lesson.lessonNumber}
+                  </div>
 
-          <div className={styles.statItem}>
-            <strong>{quizzesPassed}</strong>
+                  <div className={styles.lessonInfo}>
+                    <h3>
+                      {isLocked && "Locked "}
 
-            <span>Quizzes Passed</span>
-          </div>
+                      {lesson.title}
+                    </h3>
 
-          <div
-            className={`${styles.statItem} ${
-              progress.isQuizPassed ? styles.statSuccess : ""
-            }`}
-          >
-            <strong>
-              {progress.isQuizPassed
-                ? `${progress.quizScore ?? 0}%`
-                : courseDone
-                  ? "Pending"
-                  : "🔒 Locked"}
-            </strong>
+                    <p>
+                      {lesson.isCompleted
+                        ? lesson.isQuizPassed
+                          ? `Completed - Quiz passed (${lesson.quizScore}%)`
+                          : "Completed"
+                        : lesson.isUnlocked
+                          ? lesson.quizAttempts > 0
+                            ? `Attempted ${lesson.quizAttempts} time${
+                                lesson.quizAttempts > 1 ? "s" : ""
+                              } - keep going`
+                            : "Ready to learn"
+                          : "Complete previous lesson to unlock"}
+                    </p>
+                  </div>
 
-            <span>Final Quiz</span>
-          </div>
-        </div>
-      </section>
-
-      <section className={styles.lessonsSection}>
-        <div className={styles.lessonsHeader}>
-          <div>
-            <span className={styles.sectionEyebrow}>Course Content</span>
-
-            <h2>Lessons</h2>
-          </div>
-
-          <span>
-            ✓ {completedCount} of {totalCount} done
-          </span>
-        </div>
-
-        <div className={styles.lessonList}>
-          {lessons.map((lesson) => {
-            const isLocked = !lesson.isUnlocked;
-
-            return (
-              <div
-                key={lesson._id}
-                className={`${styles.lessonCard} ${
-                  isLocked ? styles.lessonLocked : ""
-                }`}
-              >
-                {/* number */}
-                <div className={styles.lessonNumber}>
-                  {lesson.isCompleted ? "✓" : lesson.lessonNumber}
-                </div>
-
-                {/* info */}
-                <div className={styles.lessonInfo}>
-                  <h3>
-                    {isLocked && "🔒 "}
-
-                    {lesson.title}
-                  </h3>
-
-                  <p>
-                    {lesson.isCompleted
-                      ? lesson.isQuizPassed
-                        ? `Completed · Quiz passed (${lesson.quizScore}%)`
-                        : "Completed"
-                      : lesson.isUnlocked
-                        ? lesson.quizAttempts > 0
-                          ? `Attempted ${lesson.quizAttempts} time${
-                              lesson.quizAttempts > 1 ? "s" : ""
-                            } · keep going`
-                          : "Ready to learn"
-                        : "Complete previous lesson to unlock"}
-                  </p>
-
-                  {(lesson.mcqCount > 0 || lesson.isQuizPassed || isLocked) && (
-                    <div className={styles.lessonChips}>
-                      {!isLocked && lesson.mcqCount > 0 && (
-                        <span className={styles.chip}>
-                          ▤ {lesson.mcqCount} MCQs
-                        </span>
-                      )}
-
-                      {!isLocked && lesson.isQuizPassed && (
-                        <span
-                          className={`${styles.chip} ${styles.chipSuccess}`}
-                        >
-                          ✓ Quiz Passed
-                        </span>
-                      )}
-                    </div>
+                  {lesson.isUnlocked ? (
+                    <Link
+                      to={`/student/courses/${courseId}/learn/${lesson._id}`}
+                      className={styles.viewLessonBtn}
+                    >
+                      {lesson.isCompleted ? "Review Lesson" : "View Lesson"} →
+                    </Link>
+                  ) : (
+                    <button type="button" disabled className={styles.lockedBtn}>
+                      Locked
+                    </button>
                   )}
                 </div>
+              );
+            })}
+          </div>
+        </section>
 
-                {/* button */}
-                {lesson.isUnlocked ? (
-                  <Link
-                    to={`/student/courses/${courseId}/learn/${lesson._id}`}
-                    className={styles.viewLessonBtn}
-                  >
-                    {lesson.isCompleted ? "Review Lesson" : "View Lesson"}→
-                  </Link>
-                ) : (
-                  <button type="button" disabled className={styles.lockedBtn}>
-                    🔒 Locked
-                  </button>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </section>
+        <section
+          className={`${styles.finalCard} ${
+            courseDone ? "" : styles.finalLocked
+          }`}
+        >
+          <div>
+            <span className={styles.sectionEyebrow}>
+              {courseDone ? "COURSE COMPLETION" : "FINAL ASSESSMENT"}
+            </span>
 
-      <section
-        className={`${styles.finalCard} ${
-          courseDone ? "" : styles.finalLocked
-        }`}
-      >
-        <div>
-          <span className={styles.sectionEyebrow}>
-            {courseDone ? "🎉 COURSE COMPLETION" : "🔒 FINAL ASSESSMENT"}
-          </span>
+            <h2>Final Quiz &amp; Capstone</h2>
 
-          <h2>Final Quiz &amp; Capstone</h2>
+            {courseDone ? (
+              <p>
+                You completed all lessons. You can now take the final assessment.
+              </p>
+            ) : (
+              <p>
+                Complete all remaining lessons ({remainingCount} left) to unlock
+                the final quiz and capstone project.
+              </p>
+            )}
+          </div>
 
           {courseDone ? (
-            <p>
-              You completed all lessons. You can now take the final assessment.
-            </p>
+            <Link
+              to={`/student/courses/${courseId}/final`}
+              className={styles.viewLessonBtn}
+            >
+              Continue →
+            </Link>
           ) : (
-            <p>
-              Complete all remaining lessons ({remainingCount} left) to unlock
-              the final quiz and capstone project.
-            </p>
+            <button type="button" disabled className={styles.lockedBtn}>
+              Locked
+            </button>
           )}
-        </div>
-
-        {courseDone ? (
-          <Link
-            to={`/student/courses/${courseId}/final`}
-            className={styles.viewLessonBtn}
-          >
-            Continue →
-          </Link>
-        ) : (
-          <button type="button" disabled className={styles.lockedBtn}>
-            🔒 Locked
-          </button>
-        )}
-      </section>
-    </div>
+        </section>
+      </div>
+    </Scroll>
   );
 };
 
