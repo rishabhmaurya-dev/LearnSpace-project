@@ -12,10 +12,7 @@ import remarkGfm from "remark-gfm";
 
 import { Prism as SyntaxHighlighter } from "react-syntax-highlighter";
 
-import {
-  oneLight,
-  oneDark,
-} from "react-syntax-highlighter/dist/esm/styles/prism";
+import { oneLight } from "react-syntax-highlighter/dist/esm/styles/prism";
 
 import {
   fetchCourseLearningData,
@@ -197,7 +194,6 @@ const LessonLearn = () => {
   } = useSelector((state) => state.studentCourse);
 
   const [quizAnswers, setQuizAnswers] = useState({});
-  const [codeCopied, setCodeCopied] = useState(false);
 
   // load course
   useEffect(() => {
@@ -295,16 +291,6 @@ const LessonLearn = () => {
     setQuizAnswers((prev) => ({ ...prev, [questionId]: selectedIndex }));
   };
 
-  const handleCopyCode = () => {
-    if (!lesson?.codeExample) return;
-
-    navigator.clipboard.writeText(normalizeCodeExample(lesson.codeExample));
-
-    setCodeCopied(true);
-
-    setTimeout(() => setCodeCopied(false), 2000);
-  };
-
   const handleNextLesson = async () => {
     const result = await dispatch(fetchCourseLearningData(courseId)).unwrap();
 
@@ -374,16 +360,85 @@ const LessonLearn = () => {
           </section>
         )}
 
+        {(lesson.topicHeading ||
+          lesson.definition ||
+          lesson.detailedMeaning) && (
+          <section className={styles.theorySection}>
+            {lesson.topicHeading && <h2>{lesson.topicHeading}</h2>}
+
+            <div className={styles.theoryBlocks}>
+              {lesson.definition && (
+                <div className={styles.definitionBlock}>
+                  <h3>📖 Definition</h3>
+
+                  <MarkdownContent text={lesson.definition} />
+                </div>
+              )}
+
+              {lesson.detailedMeaning && (
+                <div className={styles.meaningBlock}>
+                  <h3>🧠 Detailed Meaning</h3>
+
+                  <MarkdownContent text={lesson.detailedMeaning} />
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+
+        {lesson.example && (
+          <section className={styles.exampleBlock}>
+            <h2>💡 Example</h2>
+
+            <MarkdownContent text={lesson.example} />
+          </section>
+        )}
+
         {lesson.codeExample && (
           <section className={styles.contentCard}>
-            <pre>{normalizeCodeExample(lesson.codeExample)}</pre>
+            <h2>Code Example</h2>
+
+            <CodeBlock language={lesson.codeLanguage}>
+              {normalizeCodeExample(lesson.codeExample)}
+            </CodeBlock>
+
+            {lesson.codeExampleExplanation && (
+              <div className={styles.codeExplanation}>
+                <h3>📝 Code Explanation</h3>
+
+                <MarkdownContent text={lesson.codeExampleExplanation} />
+              </div>
+            )}
+          </section>
+        )}
+
+        {lesson.notesPdfUrl && (
+          <section className={styles.contentCard}>
+            <h2>📄 Lesson Notes</h2>
+
+            <a
+              href={resolveNotesUrl(lesson.notesPdfUrl)}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Download Notes PDF
+            </a>
           </section>
         )}
 
         <section className={styles.quizCard}>
           <h2>Lesson Quiz</h2>
-          {!lessonQuiz ? (
-            <button type="button" onClick={openQuiz}>Start Quiz</button>
+
+          {lesson.isQuizPassed ? (
+            <div className={styles.completedQuiz}>
+              <h3>✅ Quiz Completed</h3>
+
+              <p>Score: {lesson.quizScore}%</p>
+            </div>
+          ) : !lessonQuiz ? (
+            <button type="button" onClick={openQuiz}>
+              Start Quiz
+            </button>
           ) : (
             <QuizView
               quiz={lessonQuiz}
@@ -395,6 +450,24 @@ const LessonLearn = () => {
               onRetry={handleRetryQuiz}
             />
           )}
+
+          {lesson.isQuizPassed &&
+            (nextLesson ? (
+              <button
+                type="button"
+                className={styles.nextLessonBtn}
+                onClick={handleNextLesson}
+              >
+                Next Lesson →
+              </button>
+            ) : (
+              <Link
+                to={`/student/courses/${courseId}/final`}
+                className={styles.nextLessonBtn}
+              >
+                Go to Final Assessment →
+              </Link>
+            ))}
         </section>
       </div>
     </Scroll>
